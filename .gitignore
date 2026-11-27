@@ -1,0 +1,17 @@
+# Данные (≈ 4,5 ГБ: исходные Parquet + распакованные JPEG)
+data/
+
+# Кэш EDA (пересчитывается ноутбуком)
+**/eda_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ОС
+Thumbs.db
+desktop.ini
+.DS_Store
