@@ -1,216 +1,113 @@
-% !TEX program = lualatex
+% !TEX program = xelatex
 \documentclass[10pt,a4paper]{article}
 
-% ----------------------------- ГЕОМЕТРИЯ ------------------------------------
-\usepackage[a4paper,left=1.7cm,right=1.55cm,top=1.7cm,bottom=1.55cm,
-            headheight=12pt,headsep=6pt,footskip=0.95cm]{geometry}
-
-% ------------------------------- ШРИФТЫ -------------------------------------
+\usepackage[margin=1.8cm]{geometry}
 \usepackage{fontspec}
 \usepackage[russian]{babel}
-
-\setmainfont{Inter}[Path=fonts/, Extension=.ttf,
-  UprightFont=Inter-Regular,
-  BoldFont=Inter-SemiBold,
-  ItalicFont=Inter-Italic,
-  BoldItalicFont=Inter-SemiBoldItalic]
-\newfontfamily\mediumfont{Inter}[Path=fonts/, Extension=.ttf,
-  UprightFont=Inter-Medium]
-
-% ------------------------------ ПАКЕТЫ --------------------------------------
-\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
 \usepackage{graphicx}
-\usepackage{xcolor}
 \usepackage{caption}
-\usepackage{enumitem}
-\usepackage{microtype}
-\usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 
-% ------------------------------- ЦВЕТА --------------------------------------
-\definecolor{ink}{HTML}{111417}
-\definecolor{muted}{HTML}{959595}
-\definecolor{accent}{HTML}{173A63}
-\definecolor{linkblue}{HTML}{5F86DC}
-\definecolor{rule}{HTML}{D9E2EC}
-\definecolor{boxbg}{HTML}{F7F9FC}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=linkblue,
-  urlcolor=linkblue,
-  pdftitle={ArtBench-10: EDA для задачи поиска парных фрагментов},
-  pdfauthor={ML-проект, Центральный университет}
-}
-
-% ---------------------------- ОФОРМЛЕНИЕ ТЕКСТА -----------------------------
-\linespread{1.22}
+\setmainfont{Inter}[Path=fonts/, Extension=.ttf,
+  UprightFont=Inter-Regular, BoldFont=Inter-SemiBold,
+  ItalicFont=Inter-Italic, BoldItalicFont=Inter-SemiBoldItalic]
+\captionsetup{font=small, labelfont=bf, hypcap=false}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.32em}
-\setlength{\emergencystretch}{2.5em}
-\renewcommand{\arraystretch}{1.1}
-
-\captionsetup{font=small, labelfont={bf}, skip=3pt}
-
-% ------------------------------ КОЛОНТИТУЛ ----------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\fontsize{7.5}{9}\selectfont\color{muted}Центральный университет · ML-проект · ArtBench-10}
-\fancyhead[R]{\fontsize{7.5}{9}\selectfont\color{muted}EDA}
-\fancyfoot[C]{\fontsize{8}{10}\selectfont\color{muted}\thepage}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% ------------------------------- МАКРОСЫ ------------------------------------
-\newcommand{\lesson}[2]{%
-  \par\addvspace{11pt plus 3pt}%
-  \noindent{\mediumfont\fontsize{12}{14.5}\selectfont
-    \MakeUppercase{#1.\enspace#2}}\par
-  \addvspace{3pt}}
-
-% ------------------------------- ТИТУЛ --------------------------------------
-\newcommand{\titleblock}{%
-  \par\addvspace{2pt}%
-  {\fontsize{18.5}{22}\selectfont\bfseries ArtBench-10: EDA для задачи\\[1pt]
-   поиска парных фрагментов}\par
-  \addvspace{5pt}%
-  {\fontsize{8.5}{10.5}\selectfont\color{muted}%
-   ML-проект\enspace·\enspace Центральный университет\enspace·\enspace
-   Москва, 2026}\par
-  \addvspace{8pt}}
-
-% ---------- неплавающие объекты: ровно на своём месте в тексте --------------
-\newcommand{\fig}[4]{% {ширина}{файл}{подпись}{метка}
-  \par\addvspace{1pt}%
-  \noindent\begin{minipage}{\linewidth}\centering
-    \includegraphics[width=#1\linewidth]{#2}\par
-    \captionof{figure}{#3}\label{#4}
-  \end{minipage}\par\addvspace{2pt}}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\hypersetup{pdftitle={ArtBench-10. Анализ пар фрагментов},
+            pdfauthor={ML-проект, Центральный университет}}
 
 \begin{document}
 
-\thispagestyle{fancy}
-\titleblock
+{\LARGE\bfseries ArtBench-10. Анализ пар фрагментов\par}
+{\small Центральный университет · ML-проект · 2026\par}
+\medskip
 
-Одно наблюдение в проекте — \emph{пара фрагментов} двух картин, а целевая
-переменная говорит, из одной они работы или из разных. Каждое из 60~000
-изображений ArtBench-10 даёт одну положительную и одну отрицательную пару,
-то есть около 120~000 наблюдений; признаки — числовые меры сходства по цвету
-и текстуре. Ниже — что уже сделано с данными и что показал EDA.
+По двум фрагментам нужно определить, взяты ли они из одной работы.
+В разведочном анализе проверяем данные и сравниваем признаки цвета и текстуры.
 
-% ============================================================================
-\lesson{1}{Данные и подготовка}
+\section{Данные}
 
-Датасет — 60~000 работ, 10 сбалансированных стилей по 6~000, разрешение
-256$\times$256, сплит 50~000 / 10~000, суммарно 1,81~ГиБ при среднем весе
-файла 31,6~КБ. Репозиторий \texttt{radian-rises/artbench} склонирован и
-очищен от \texttt{.git}, но данных внутри нет: README со ссылками, 11~МБ
-иллюстраций и 24 строки кода — подкласс \texttt{torchvision} \texttt{CIFAR10}
-с URL и md5 для 32$\times$32 версии, которой для наших фрагментов мало.
+Использовали версию \href{https://arxiv.org/abs/2206.11404}{ArtBench-10} с
+\href{https://huggingface.co/datasets/zguo0525/ArtBench}{зеркала Hugging Face}.
+В наборе 60~000 изображений десяти стилей, по 5~000 работ на стиль в
+\texttt{train} и по 1~000 в \texttt{test}. Скачать файлы и собрать
+\texttt{metadata.csv} можно скриптом \texttt{download\_artbench.py}.
 
-Официальный хост \texttt{artbench.eecs.berkeley.edu} выведен из эксплуатации:
-все файлы из README отдают 404, а Kaggle-копия содержит ту же 32$\times$32
-версию и требует токена. Данные взяты с публичного зеркала Hugging Face
-\texttt{zguo0525/ArtBench}: скрипт качает 1,94~ГБ Parquet-шардов с докачкой,
-сверяет размеры и распаковывает в ImageFolder-раскладку. Изображения там уже
-JPEG, поэтому копируются байт-в-байт, без перекодирования и потери качества.
+Все 60~000 JPEG прочитались полностью и оказались 256$\times$256
+в режиме RGB. Вместе они занимают 1,81~ГиБ, средний файл весит 31,6~КиБ.
+По SHA-256 нашли одну пару точных копий среди работ стиля surrealism.
+Файл \texttt{surrealism\_02243} убрали из \texttt{train}, а
+\texttt{surrealism\_00452} сохранили в \texttt{test}.
 
-Счётчики сошлись: 50~000 и 10~000, по 6~000 на стиль, все файлы
-256$\times$256 в режиме RGB, битых нет. Нашёлся один бинарно идентичный файл,
-задевающий оба сплита: \texttt{test/surrealism/\ldots\_00452} совпадает с
-\texttt{train/surrealism/\ldots\_02243}. Это утечка между train и test, такую
-работу нужно держать в одной группе.
+\section{Палитра и текстура}
 
-% ============================================================================
-\lesson{2}{Цвет и текстура: чем стили отличаются}
+Для сравнения стилей взяли 6~000 работ из \texttt{train}, по 600 на стиль.
+По цвету смотрели на яркость, насыщенность и распределение оттенков.
+Пиксели с насыщенностью ниже 0,10 в гистограмму оттенков не включали.
+Для текстуры считали градиенты, плотность краев, дисперсию лапласиана
+и энтропию яркости.
 
-По стратифицированной выборке (600 работ на стиль, всего 6~000) посчитаны
-статистики Lab и HSV и текстурные дескрипторы. Стили расходятся по цвету
-сильно: яркость в 1,64 раза (baroque 0,39 против ukiyo\_e 0,65),
-насыщенность в 1,53, цветность в 1,33; различается и ширина палитры —
-энтропия оттенков 2,53 у post\_impressionism против 1,80 у ukiyo\_e
-(рис.~\ref{fig:hue}).
+Средняя яркость $V$ в выборке меняется от 0,397 у baroque
+до 0,640 у ukiyo\_e. Случайный лес на восьми признаках предсказывает
+стиль с точностью $29{,}4 \pm 0{,}8$\,\% в трехчастной кросс-валидации.
+При случайном угадывании ожидаемая точность составляет 10\,\%.
 
-Random Forest на восьми цвето-текстурных признаках определяет стиль с
-accuracy $29{,}3 \pm 0{,}7$\,\% против 10\,\% у случайного угадывания:
-дескрипторы информативны, но они же кодируют стиль — и это ровно то, что
-мешает в следующем разделе.
+\begin{center}
+  \includegraphics[width=0.88\linewidth]{../docs/img/hue_profiles.png}
+  \captionof{figure}{Доли оттенков по стилям и их отклонение от средней палитры.}
+\end{center}
 
-\fig{0.70}{figs/hue_profiles.png}{Профили оттенков по стилям (слева) и
-отклонение палитры каждого стиля от средней (справа).}{fig:hue}
+\section{Как собирали пары}
 
-% ============================================================================
-\lesson{3}{Пары фрагментов и конфаундер «стиль»}
+Взяли по 800 работ из \texttt{train} и \texttt{test}, по 80 на стиль.
+Для каждой работы вырезали фрагмент 96$\times$96 и подбирали к нему
+два вторых фрагмента. Один брали из той же работы без перекрытия,
+другой из отдельной работы. В варианте \texttt{random} вторую работу
+выбирали случайно, в \texttt{same\_style} брали работу того же стиля.
+Положительные пары в обоих вариантах совпадают.
 
-Фрагмент — 96$\times$96: положительная пара это два непересекающихся
-фрагмента одной работы (перекрытие не больше 10\,\%), отрицательная — по
-фрагменту из двух разных. Признаки — меры сходства: цветовые ($\Delta E$
-средних цветов в Lab, L1 между гистограммами $a/b$ и оттенков, разности
-насыщенности, яркости, цветности), текстурные (градиент, плотность краёв,
-энтропия, дисперсия лапласиана) и структурные (NCC, корреляция макетов
-$8\times8$).
+Перед кросс-валидацией разделили работы из \texttt{train} на пять частей
+и собрали пары внутри каждой. Оба участника пары поэтому всегда в одной
+части. Для оценки на \texttt{test} обучили модель на парах из всех пяти
+частей \texttt{train}. На каждый вариант пришлось 1~600 обучающих и
+1~600 тестовых пар, поровну положительных и отрицательных.
 
-Эксперимент поставлен на 800 работах, по 2~000 положительных и 2~000
-отрицательных пар в каждом из двух дизайнов. В дизайне \texttt{random}
-«чужая» работа выбирается случайно, и тогда правило «у фрагментов один
-стиль» даёт ROC-AUC \textbf{0,948}; в дизайне \texttt{same\_style} она
-берётся из того же стиля, и то же правило даёт ровно \textbf{0,500}. Это
-главный результат EDA: при случайных отрицательных парах 0,95 достижимо
-вообще без сравнения фрагментов, поэтому основной эксперимент обязан идти
-внутри стиля.
+\newpage
+\section{Что получилось}
 
-\par\addvspace{3pt}
-\noindent\begin{minipage}{\linewidth}\centering
-  \begin{minipage}{0.66\linewidth}\centering
-  \captionof{table}{AUC отдельных признаков в дизайне \texttt{same\_style};
-  меньшее расстояние — ближе фрагменты.}\label{tab:auc}
+\begin{center}
+  \captionof{table}{ROC-AUC правила по стилю и логистической регрессии
+  на 15 признаках. Для CV приведены среднее и стандартное отклонение.}
   \small
-  \begin{tabular}{@{}llll@{}}
-  \toprule
-  Признак & AUC & Признак & AUC \\
-  \midrule
-  \texttt{ab\_hist\_l1} & 0,89 & \texttt{lapvar\_logdiff} & 0,68 \\
-  \texttt{hue\_hist\_l1} & 0,82 & \texttt{grad\_diff} & 0,65 \\
-  \texttt{dE\_mean} & 0,77 & \texttt{contrast\_diff} & 0,65 \\
-  \texttt{sat\_diff} & 0,75 & \texttt{entropy\_diff} & 0,61 \\
-  \texttt{chroma\_diff} & 0,73 & \texttt{ncc}, \texttt{layout\_corr} & 0,51 \\
-  \bottomrule
+  \begin{tabular}{lccc}
+    \toprule
+    Вариант & Один стиль (test) & Регрессия (CV) & Регрессия (test) \\
+    \midrule
+    \texttt{random} & 0,954 & $0{,}905 \pm 0{,}018$ & 0,919 \\
+    \texttt{same\_style} & 0,500 & $0{,}892 \pm 0{,}013$ & 0,906 \\
+    \bottomrule
   \end{tabular}
-  \end{minipage}
-\end{minipage}\par\addvspace{3pt}
+\end{center}
 
-Сигнал лежит в цвете: гистограммы дают 0,73--0,89, текстура — 0,61--0,68.
-Структурные NCC и корреляция макетов не дают ничего ($\approx$0,51):
-случайные непересекающиеся фрагменты одной картины попиксельно не
-совпадают, такие меры осмысленны только для соседних фрагментов.
-Логистическая регрессия на всех 15 признаках даёт CV ROC-AUC 0,939
-(\texttt{random}) и 0,917 (\texttt{same\_style}) — ручных признаков хватает
-на внятный бейзлайн и без подсказки в виде стиля (рис.~\ref{fig:violins}).
-В дизайне \texttt{random} те же признаки чуть сильнее (например,
-\texttt{ab\_hist\_l1} 0,91 против 0,89): стиль добавляет сигнала, но не
-создаёт его целиком.
+В варианте \texttt{random} по одной метке стиля можно получить ROC-AUC
+0,954. Поэтому основной результат смотрим на парах одного стиля.
+Там лучше всего сработали расстояния между гистограммами Lab и
+оттенков (ROC-AUC 0,880 и 0,817). Из текстурных признаков лучше всего
+сработала разница логарифмов дисперсий лапласиана (0,670). Обе меры
+корреляции дали 0,507.
 
-\fig{0.78}{figs/pair_features.png}{Распределения признаков пары по классам
-(дизайн \texttt{random}): цветовые расстояния разделяются заметно, NCC и
-корреляция макетов — нет.}{fig:violins}
+\begin{center}
+  \includegraphics[width=\linewidth]{../docs/img/pair_features_by_class.png}
+  \captionof{figure}{Признаки тестовых пар в варианте \texttt{same\_style}.
+  Метка 0 означает разные работы, метка 1 --- одну работу.}
+\end{center}
 
-% ============================================================================
-\lesson{4}{Выводы}
-
-\begin{enumerate}[label={\arabic*.},leftmargin=1.6em,itemsep=1pt,topsep=1pt]
-  \item Данные получены и воспроизводимы: скрипт плюс зеркало, 60~000 файлов
-        256$\times$256, единственный дубликат между сплитами нужно исключить.
-  \item Стиль — измеримый конфаундер (0,948 против 0,500): отрицательные пары
-        берём внутри стиля, валидация — \texttt{GroupKFold} по работе, иначе
-        фрагменты одной картины попадают и в train, и в test.
-  \item Из признаков основа — цветовые гистограммы, текстура — второй блок,
-        структурные меры по случайным кропам убрать.
-  \item Следующий шаг — 120~000 пар с сохранением \texttt{work\_a} и
-        \texttt{work\_b}, фильтр однородных фрагментов, затем бейзлайны и
-        сравнение с siamese-сетью.
-\end{enumerate}
+Для следующего этапа оставляем отрицательные пары одного стиля и
+сохраняем ID обеих работ. На текущем этапе оценка сделана на подвыборке,
+а поиск копий ограничен файлами с одинаковыми байтами.
 
 \end{document}

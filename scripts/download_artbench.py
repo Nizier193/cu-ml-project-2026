@@ -1,53 +1,26 @@
 #!/usr/bin/env python
-"""Download ArtBench-10 and unpack it into an ImageFolder layout.
-
-The official ArtBench-10 download host (artbench.eecs.berkeley.edu) has been
-retired: every file URL listed in the paper / GitHub repo now answers 404.
-This script therefore pulls the byte-identical 256x256 release from the public
-Hugging Face mirror `zguo0525/ArtBench` (60 000 images, 10 styles, 50 000 / 10 000
-train/test split, Parquet shards with an embedded `image` + `label` column) and
-converts it to the layout the original `artbench-10-imagefolder-split.tar`
-used, so `torchvision.datasets.ImageFolder` and the repo's own `artbench.py`
-keep working unchanged. The mirror already stores JPEG payloads, so images are
-written byte-for-byte (no re-encoding, no generation loss).
-
-    data/artbench10_256/
-        train/<style>/<id>.jpg
-        test/<style>/<id>.jpg
-        metadata.csv
-
-Usage
------
-    python scripts/download_artbench.py                  # download + unpack
-    python scripts/download_artbench.py --workers 8      # parallel unpack
-    python scripts/download_artbench.py --delete-raw     # drop the parquet after
-
-Only numpy-free, dependency-light imports are used: `pyarrow` (parquet) and
-`Pillow` (decode / re-encode).
-"""
+"""Download the 256x256 ArtBench-10 mirror and write images plus metadata.csv."""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import io
-import shutil
 import sys
 import time
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-
-# --- Dataset identity -------------------------------------------------------
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "artbench10_256"
 
-HF_BASE = "https://huggingface.co/datasets/zguo0525/ArtBench/resolve/main/data"
+HF_REVISION = "79212fb0483da6041833057c1c8fb1ea11075997"
+HF_BASE = f"https://huggingface.co/datasets/zguo0525/ArtBench/resolve/{HF_REVISION}/data"
 
-# (filename, split, expected size in bytes) -- sizes are checked to detect
-# truncated downloads and resume them.
+# Filename, split, size in bytes.
 SHARDS = [
     ("train-00000-of-00004.parquet", "train", 418_121_604),
     ("train-00001-of-00004.parquet", "train", 408_080_534),
@@ -57,7 +30,7 @@ SHARDS = [
 ]
 TOTAL_BYTES = sum(s for _, _, s in SHARDS)
 
-# Label order as declared in the dataset card / Hugging Face `ClassLabel`.
+# Hugging Face ClassLabel order.
 CLASSES = [
     "expressionism",
     "art_nouveau",
@@ -74,9 +47,6 @@ CLASSES = [
 EXPECTED = {"train": 50_000, "test": 10_000}
 
 
-# --- Download ---------------------------------------------------------------
-
-
 def human(n: float) -> str:
     for unit in ("B", "KB", "MB", "GB"):
         if abs(n) < 1024:
@@ -89,39 +59,40 @@ def download(raw_dir: Path, force: bool = False) -> list[Path]:
     raw_dir.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []
     print(f"Downloading {len(SHARDS)} shard(s), {human(TOTAL_BYTES)} total -> {raw_dir}")
-    for i, (name, split, size) in enumerate(SHARDS, 1):
+    for i, (name, _, size) in enumerate(SHARDS, 1):
         dest = raw_dir / name
         paths.append(dest)
-        if dest.exists() and dest.stat().st_size == size and not force:
+        have = dest.stat().st_size if dest.exists() else 0
+        if have == size and not force:
             print(f"[{i}/{len(SHARDS)}] {name}: already complete, skipping")
             continue
-        # Resume a partial file if the server supports ranges.
-        have = dest.stat().st_size if dest.exists() and not force else 0
-        if force and dest.exists():
-            dest.unlink()
+        if force or have > size:
             have = 0
         req = urllib.request.Request(f"{HF_BASE}/{name}")
         if have:
             req.add_header("Range", f"bytes={have}-")
         t0 = time.time()
-        with urllib.request.urlopen(req, timeout=120) as resp, open(dest, "ab") as fh:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            if resp.status == 200:
+                have = 0
+            elif (resp.status != 206 or not have
+                  or resp.headers.get("Content-Range") != f"bytes {have}-{size - 1}/{size}"):
+                raise RuntimeError(f"{name}: unexpected response for byte offset {have}")
             done = have
             next_report = 0.0
-            while True:
-                chunk = resp.read(1 << 20)
-                if not chunk:
-                    break
-                fh.write(chunk)
-                done += len(chunk)
-                pct = 100 * done / size
-                if pct >= next_report:
-                    rate = done / max(time.time() - t0, 1e-6)
-                    print(
-                        f"[{i}/{len(SHARDS)}] {name}: {pct:5.1f}% "
-                        f"({human(done)}/{human(size)}, {human(rate)}/s)",
-                        flush=True,
-                    )
-                    next_report = pct + 10
+            with dest.open("ab" if have else "wb") as fh:
+                while chunk := resp.read(1 << 20):
+                    fh.write(chunk)
+                    done += len(chunk)
+                    pct = 100 * done / size
+                    if pct >= next_report:
+                        rate = done / max(time.time() - t0, 1e-6)
+                        print(
+                            f"[{i}/{len(SHARDS)}] {name}: {pct:5.1f}% "
+                            f"({human(done)}/{human(size)}, {human(rate)}/s)",
+                            flush=True,
+                        )
+                        next_report = pct + 10
         got = dest.stat().st_size
         if got != size:
             raise RuntimeError(f"{name}: size mismatch {got} != {size}; re-run to resume")
@@ -129,22 +100,14 @@ def download(raw_dir: Path, force: bool = False) -> list[Path]:
     return paths
 
 
-# --- Unpack -----------------------------------------------------------------
-
-
-def _save_one(job: tuple[bytes, str, int]) -> tuple[bool, int]:
-    """Write one image blob to disk. Runs in a worker process.
-
-    The mirror stores JPEG payloads, so the normal case is a byte-for-byte copy:
-    no generation loss and no decode/encode cost. Anything else (PNG and friends)
-    is decoded and re-encoded at the requested quality.
-    """
+def _save_one(job: tuple[bytes, str, int]) -> bool:
+    """Copy JPEG bytes or convert other formats to RGB JPEG."""
     blob, out_path, quality = job
     dest = Path(out_path)
     try:
         if blob[:3] == b"\xff\xd8\xff":
             dest.write_bytes(blob)
-            return True, len(blob)
+            return True
 
         from PIL import Image
 
@@ -152,15 +115,13 @@ def _save_one(job: tuple[bytes, str, int]) -> tuple[bool, int]:
             if img.mode != "RGB":
                 img = img.convert("RGB")
             img.save(out_path, "JPEG", quality=quality, subsampling=0)
-        return True, dest.stat().st_size
-    except Exception as exc:  # pragma: no cover - defensive
+        return True
+    except (OSError, ValueError) as exc:
         print(f"  !! failed {out_path}: {exc}", flush=True)
-        return False, 0
+        return False
 
 
-def unpack(
-    raw_dir: Path, out_dir: Path, shards: list[Path], workers: int, quality: int
-) -> None:
+def unpack(out_dir: Path, shards: list[Path], workers: int, quality: int) -> None:
     import pyarrow.parquet as pq
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -169,19 +130,21 @@ def unpack(
     failures = 0
 
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for path, (_name, split, _size) in zip(shards, SHARDS):
-            path = Path(path)
-            if not path.exists():
-                raise FileNotFoundError(path)
+        for path, (_, split, size) in zip(shards, SHARDS, strict=True):
+            if path.stat().st_size != size:
+                raise RuntimeError(f"{path}: incomplete shard")
             pf = pq.ParquetFile(path)
             print(f"Unpacking {path.name} ({pf.metadata.num_rows:,} rows)")
             for batch in pf.iter_batches(batch_size=256, columns=["image", "label"]):
                 blobs = batch.column("image").to_pylist()
                 labels = batch.column("label").to_pylist()
                 jobs = []
+                batch_rows = []
                 for blob, label in zip(blobs, labels):
-                    style = CLASSES[int(label)]
-                    key = (split, int(label))
+                    if label is None or not 0 <= label < len(CLASSES):
+                        raise ValueError(f"{path}: invalid label {label}")
+                    style = CLASSES[label]
+                    key = (split, label)
                     idx = counters.get(key, 0)
                     counters[key] = idx + 1
                     style_dir = out_dir / split / style
@@ -193,48 +156,49 @@ def unpack(
                         failures += 1
                         continue
                     jobs.append((data, str(dest), quality))
-                    rows.append(
+                    batch_rows.append(
                         {
                             "image_id": f"{split}/{style}/{style}_{idx:05d}",
                             "split": split,
-                            "label": int(label),
+                            "label": label,
                             "style": style,
                             "filename": f"{style}/{name}",
                         }
                     )
-                results = list(pool.map(_save_one, jobs, chunksize=32))
-                failures += sum(0 if ok else 1 for ok, _ in results)
-
-    meta_path = out_dir / "metadata.csv"
-    with open(meta_path, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(
-            fh, fieldnames=["image_id", "split", "label", "style", "filename"]
-        )
-        writer.writeheader()
-        writer.writerows(rows)
+                for row, ok in zip(batch_rows, pool.map(_save_one, jobs, chunksize=32), strict=True):
+                    if ok:
+                        rows.append(row)
+                    else:
+                        failures += 1
 
     print(f"\nWrote {len(rows):,} images, {failures} failure(s)")
-    print(f"Metadata: {meta_path}")
-
-    # --- verification -------------------------------------------------------
-    ok = True
+    ok = failures == 0
     for split, expected in EXPECTED.items():
         total = sum(1 for r in rows if r["split"] == split)
         flag = "OK" if total == expected else "MISMATCH"
         if total != expected:
             ok = False
         print(f"  {split:5s}: {total:>6,} / {expected:,}  {flag}")
-    per_style: dict[str, int] = {}
-    for r in rows:
-        per_style[r["style"]] = per_style.get(r["style"], 0) + 1
-    for style in CLASSES:
-        n = per_style.get(style, 0)
-        print(f"  {style:20s} {n:>6,}")
+    for label, style in enumerate(CLASSES):
+        train = counters.get(("train", label), 0)
+        test = counters.get(("test", label), 0)
+        print(f"  {style:20s} {train:>6,} train / {test:>6,} test")
+        ok &= train == EXPECTED["train"] // len(CLASSES)
+        ok &= test == EXPECTED["test"] // len(CLASSES)
     if not ok:
-        raise SystemExit("Dataset counts do not match ArtBench-10 (60k images).")
+        raise SystemExit("ArtBench-10 unpacking failed. Check the counts and errors above.")
 
-
-# --- CLI --------------------------------------------------------------------
+    meta_path = out_dir / "metadata.csv"
+    with NamedTemporaryFile(mode="w", newline="", encoding="utf-8",
+                            dir=out_dir, delete=False) as fh:
+        temp_path = Path(fh.name)
+        writer = csv.DictWriter(
+            fh, fieldnames=["image_id", "split", "label", "style", "filename"]
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+    temp_path.replace(meta_path)
+    print(f"Metadata: {meta_path}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -254,11 +218,11 @@ def main(argv: list[str] | None = None) -> int:
     else:
         shards = [args.raw_dir / name for name, _, _ in SHARDS]
 
-    unpack(args.raw_dir, args.out_dir, shards, args.workers, args.quality)
+    unpack(args.out_dir, shards, args.workers, args.quality)
 
     if args.delete_raw:
-        print(f"Removing {args.raw_dir} (--delete-raw)")
-        shutil.rmtree(args.raw_dir, ignore_errors=True)
+        for path in shards:
+            path.unlink()
     return 0
 
 

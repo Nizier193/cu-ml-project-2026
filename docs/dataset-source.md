@@ -1,18 +1,5 @@
-# Источник данных (исходная заметка)
+# Источник данных
 
-Файл `readme.md` в корне проекта содержал одну строку — ссылку на репозиторий:
+ArtBench-10 описан в [статье Liao и соавторов](https://arxiv.org/abs/2206.11404). Папка [`artbench/`](../artbench/) содержит [форк radian-rises/artbench](https://github.com/radian-rises/artbench) исходного репозитория [liaopeiyuan/artbench](https://github.com/liaopeiyuan/artbench).
 
-```
-https://github.com/radian-rises/artbench.git
-```
-
-Этот репозиторий — форк официального [liaopeiyuan/artbench](https://github.com/liaopeiyuan/artbench)
-(ArtBench-10, статья [arXiv:2206.11404](https://arxiv.org/abs/2206.11404)).
-Он склонирован в подпапку [`artbench/`](../artbench) (без `.git`, содержимое сохранено как есть).
-
-Сам датасет в git **не лежит** — репозиторий содержит только код-обёртку и ссылки на файлы.
-Как получить данные, описано в [основном README](../README.md) и в скрипте
-[`scripts/download_artbench.py`](../scripts/download_artbench.py).
-
-> Заметка перенесена сюда, чтобы освободить имя `README.md` для описания проекта:
-> файловая система Windows не различает регистр, и `readme.md` / `README.md` — это один и тот же файл.
+Для EDA используем версию 256×256 с [зеркала zguo0525/ArtBench](https://huggingface.co/datasets/zguo0525/ArtBench). Команда для загрузки и требования к окружению есть в [README](../README.md).
