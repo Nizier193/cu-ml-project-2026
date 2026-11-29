@@ -1,0 +1,2836 @@
+%\documentclass[a4paper, 12pt,leqno]{article} 	% тип документа
+\usepackage{cmap} 						% русский поиск в документе
+
+%\usepackage{answers} %[nosolutionfiles] % Для выноса ответов и решений в конец. В оверлифе подключается не здесь
+
+
+
+
+
+\usepackage{pifont}
+\usepackage{physics}
+
+\usepackage{iftex}
+
+
+\ifPDFTeX
+\usepackage{mathtext} 				% русские слова в формулах
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools} %Шрифты ы формулах
+\usepackage[T2A, OT1]{fontenc}			% кодировка
+\usepackage[utf8]{inputenc}			% кодировка исходного текста
+\newcommand\HeadingI{\selectfont} 				%Ничего не меняет в случае pdfLaTeX
+\newcommand\HeadingII{\selectfont}				%Ничего не меняет в случае pdfLaTeX
+\newcommand\HeadingIII{\selectfont}				%Ничего не меняет в случае pdfLaTeX
+\newcommand\notefont{\selectfont}				%Ничего не меняет в случае pdfLaTeX
+\newcommand\emphfont{\selectfont}				%Ничего не меняет в случае pdfLaTeX
+\newcommand\EnvLabel{\selectfont}				%Ничего не меняет в случае pdfLaTeX
+\newcommand\TableAllCaps{\selectfont}			%Ничего не меняет в случае pdfLaTeX
+\renewcommand\rmdefault{cmss}					%шрифт без засечек
+\else
+%  Русский язык
+\usepackage{mathtext} 					% русские слова в формулах
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools} %Шрифты ы формулах
+\usepackage{mathspec} %пакет для шрифтов в формулах (подтягивает за собой и шрифты в тексте)
+
+\IfFontExistsTF{Inter_24pt-Regular.ttf}{\def\fontpath{}}{}
+\IfFontExistsTF{fonts/Inter_24pt-Regular.ttf}{\def\fontpath{fonts/}}{}
+\IfFontExistsTF{../fonts/Inter_24pt-Regular.ttf}{\def\fontpath{../fonts/}}{}
+\IfFontExistsTF{../../fonts/Inter_24pt-Regular.ttf}{\def\fontpath{../../fonts/}}{}
+\IfFontExistsTF{../../../fonts/Inter_24pt-Regular.ttf}{\def\fontpath{../../../fonts/}}{}
+\IfFontExistsTF{../../../../fonts/Inter_24pt-Regular.ttf}{\def\fontpath{../../../../fonts/}}{}
+\IfFontExistsTF{../../../../../fonts/Inter_24pt-Regular.ttf}{\def\fontpath{../../../../../fonts/}}{}
+\IfFontExistsTF{../../../../../../fonts/Inter_24pt-Regular.ttf}{\def\fontpath{../../../../../../fonts/}}{}
+
+\newfontfamily\HeadingI{Inter_24pt-SemiBold.ttf}[Path={\fontpath}, SizeFeatures={Size=20},Ligatures=TeX]   %Heading 1
+\newfontfamily\HeadingII{Inter_24pt-Medium.ttf}[Path={\fontpath},LetterSpace=4, SizeFeatures={Size=12},Ligatures=TeX,LetterSpace=4]    %Heading 2
+\newfontfamily\HeadingIII{Inter_24pt-SemiBold.ttf}[Path={\fontpath}, SizeFeatures={Size=11},Ligatures=TeX] %Heading 3
+
+\newfontfamily\emphfont{Inter_24pt-SemiBold.ttf}[Path={\fontpath},Ligatures=TeX] %Text Emphasis
+\newfontfamily\notefont{Inter_24pt-Regular.ttf}[Path={\fontpath}, SizeFeatures={Size=8},Ligatures=TeX] %notes
+\newfontfamily\EnvLabel{Inter_24pt-Medium.ttf}[Path={\fontpath}, SizeFeatures={Size=8},Ligatures=TeX,LetterSpace=4] %Enviroment label
+\newfontfamily\TableAllCaps{Inter_24pt-Medium.ttf}[Path={\fontpath}, SizeFeatures={Size=8},Ligatures=TeX,LetterSpace=4] %Table heading
+
+\setmainfont{Inter_24pt-Regular.ttf}[
+Path={\fontpath},
+BoldFont = Inter-24pt-Bold,
+ItalicFont = Inter-24pt-Italic,
+BoldItalicFont = Inter-24pt-SemiBoldItalic,
+SwashFont = {Inter_24pt-SemiBold}, %Фигурные скобки важны!
+Ligatures=TeX
+]  %Body text main
+%Увеличение шрифта математики в 6/5 раз, чтобы совпадал размер с обычным текстом
+%прописани наши стандартные размеры шрифтов
+\DeclareMathSizes{20}{24}{18}{13.5}
+\DeclareMathSizes{12}{14.4}{10.8}{8.1}
+\DeclareMathSizes{11}{13.2}{9.9}{7.425}
+\DeclareMathSizes{10}{12}{9}{6.75}
+\DeclareMathSizes{8}{9.6}{7.2}{5.4}
+\newtagform{brackets}{(}{\raisebox{0.5pt}{)}}
+\usetagform{brackets}
+
+\setmonofont{RobotoMono-Light}[
+Path={\fontpath},
+BoldFont = RobotoMono-Regular,
+ItalicFont =  RobotoMono-LightItalic,
+BoldItalicFont = RobotoMono-Italic,
+Ligatures={}
+]
+\fi
+
+
+
+\usepackage[english,russian,russianb]{babel}	% локализация и переносы
+
+
+
+% Подавление висячих строк
+\clubpenalty=10000 
+\widowpenalty=10000
+
+% настройки переноса слов (он отключен)
+%\sloppy
+%\raggedright
+%\pretolerance=0
+%\tolerance=1
+\emergencystretch=0em
+%\righthyphenmin=62 
+%\lefthyphenmin=62
+%\hyphenpenalty=10000
+%\hbadness=10000
+\thinmuskip=2mu    % маленький пробел
+\medmuskip=4.5mu   % средний пробел
+\thickmuskip=4.5mu % большой пробел
+\tolerance=5000
+
+%Oтступы
+\abovedisplayskip=.4\abovedisplayskip
+\belowdisplayskip=.4\belowdisplayskip
+\usepackage{marginnote} 
+\makeatletter
+\@ifpackageloaded{geometry}{}
+{\usepackage[left=50pt,right=43.28pt,top=50pt,bottom=46pt, headsep=25pt, headheight=10pt, footskip=12pt,marginparwidth=82pt, marginparsep=-72pt]{geometry}}
+\makeatother
+\usepackage[]{parskip}
+\usepackage{setspace}
+\setstretch{1.3333} % Стандартное значение для 10pt -- 12pt, а у дизайнеров 16 px размер строки
+\setlength{\parskip}{8pt plus2pt} % Стандартное значение: 6 pt + 2 pt
+
+\usepackage{graphicx} 
+\usepackage{wrapfig}
+\input{insbox} % вместо wrapfigure внутри Proof, Sol, Hint, ...
+\graphicspath{{../}{../images}{../../images}{../../images}{../../../images}{../../../../images}{../1. функции многих переменных/}}
+
+
+
+% Математика
+%\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools} %перенёс выше в шрифты
+\usepackage{euscript} % математический шрифт
+\usepackage{polynom}
+\usepackage{xfrac}
+\usepackage{mathrsfs} 
+\usepackage{array}
+\usepackage{floatrow}
+\usepackage{floatflt}
+\usepackage{transparent}
+\usepackage[normalem]{ulem}
+\usepackage[inline,sizes]{enumitem}
+\usepackage[bottom]{footmisc}
+
+
+
+\usepackage{etoolbox}
+% Команда для глобального переопределения команд
+\makeatletter
+\def\gnewcommand{\g@star@or@long\gnew@command}
+\def\grenewcommand{\g@star@or@long\grenew@command}
+\def\g@star@or@long#1{% 
+	\@ifstar{\let\l@ngrel@x\global#1}{\def\l@ngrel@x{\long\global}#1}}
+\def\gnew@command#1{\@testopt{\@gnewcommand#1}0}
+\def\@gnewcommand#1[#2]{%
+	\kernel@ifnextchar [{\@gxargdef#1[#2]}%
+	{\@argdef#1[#2]}}
+\let\@gxargdef\@xargdef
+\patchcmd{\@gxargdef}{\def}{\gdef}{}{}
+\let\grenew@command\renew@command
+\patchcmd{\grenew@command}{\new@command}{\gnew@command}{}{}
+\makeatother
+
+
+
+\makeatletter
+\AddEnumerateCounter{\asbuk}{\russian@alph}{щ} % Русские буквы в счетчиках
+\AddEnumerateCounter{\Asbuk}{\russian@Alph}{щ} % Заглавные русские буквы в счетчиках
+\makeatother
+%\usepackage{romanbar}
+\usepackage{comment}
+
+
+
+\usepackage{framed} % для вертикальных линий в теоремах/леммах
+
+\usepackage{multicol}
+\usepackage{multirow} % для таблиц
+\usepackage{makecell}
+\usepackage[table,xcdraw]{xcolor}  %для таблиц
+\usepackage{diagbox}
+\usepackage[labelsep=period, font={color=tdarkgrey}, figurename=Рисунок, tablename=Таблица]{caption}
+\setlength{\tabcolsep}{10pt}
+\arrayrulecolor{tgrey} % цвет горизонтальных линий в таблицах
+%\renewcommand{\arraystretch}{2} % увеличенный вертикальный размер строк
+\usepackage{icomma} % "Умная" запятая: $0,2$ --- число, $0, 2$ --- перечисление
+\usepackage{epigraph}
+\usepackage{indentfirst} %Красная строка 
+
+\usepackage{ifthen} % if, then ...
+\usepackage{xparse} % Позволяет делать несколько optional arguments в функции
+
+\usepackage{keyval} %для ключевых слов в аргументах
+\usepackage{tcolorbox} %Для цветных круглых коробок
+
+% Оформление заголовков
+\usepackage[newlinetospace]{titlesec} 
+
+\usepackage{afterpage} % для afterpage для титульного листа
+
+% Колонтитулы
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\Catch}{\leftmark}
+\newcommand{\CatchSecond}{}
+\fancyhead[C]{{\fontsize{8}{16}\notefont\selectfont\tdarkgrey{\Catch}\hfill\raisebox{-.35\height}{\includegraphics[width=36pt]{logo}}}\CatchSecond}
+\fancyfoot[C]{\hfill\tdarkgrey{\notefont\selectfont{\thepage}}}
+
+\captionsetup{justification=centering} %Подпись рисунков
+
+%\usepackage[usenames]{color}
+\usepackage{colortbl}
+\usepackage{tikz}
+
+\usepackage{cancel}
+\tikzset{elliparc/.style args={#1:#2:#3}{%
+		insert path={++(#1:#3) arc (#1:#2:#3)}}} % для эллиптических дуг
+\tikzset{->-/.style={decoration={
+			markings,
+			mark=at position .5 with {\arrow{>}}},postaction={decorate}}} % стрелки в центре
+
+\usepackage{tikzsymbols}
+\usepackage{pgf}
+\usepackage{pgfplots}
+\pgfplotsset{every x tick label/.append style={font= \fontfamily{cmr}\fontsize{11.999}{12}\selectfont}, every y tick label/.append style={font= \fontfamily{cmr}\fontsize{11.999}{12}\selectfont}}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween} % пакет, чтобы закрашивать между кривыми
+\usepackage{tkz-euclide}
+\usetikzlibrary{calc,intersections,shapes.arrows,arrows.meta,angles,quotes}
+\usepackage{xcolor-material}
+\usetikzlibrary{fit}
+\usetikzlibrary{patterns, patterns.meta} % для текстур
+\usepackage{circledsteps} % для цифр в кружочках
+\usetikzlibrary{decorations}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{decorations.pathmorphing,calc}
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}} % Еще одни цифры в кружочках
+
+\usepackage{subcaption} % subfigure
+\let\oldthesubfigure\thesubfigure
+%\renewcommand*{\thesubfigure}{\asbuk{subfigure}}  % подписи subfigure русскими буквами
+
+\DeclareCaptionSubType*{figure}
+\renewcommand\thesubfigure{\asbuk{subfigure}} % подписи subfigure русскими буквами и без figure
+
+
+
+\makeatletter
+\newcommand*{\rom}[1]{\expandafter\@slowromancap\romannumeral #1@} %римсккие цифры
+\makeatother
+
+
+
+
+\usepackage{pdfpages} % для импорта титульника
+\usepackage{lipsum} %пакет для фиктивного текста (демонстрации окружений и т.п.)
+
+
+
+
+
+%в сокращениях где-нибудь
+\newcommand{\XEding}[1]{{\fontfamily{pzd}\fontencoding{U}%
+		\fontseries{m}\fontshape{n}\selectfont\char#1}}
+
+\newcommand{\cmark}{{\color{colorb}\XEding{51}}} %галочка
+\newcommand{\xmark}{{\color{colorc}\XEding{55}}} %крестик
+
+
+
+
+
+%Сокращения
+\renewcommand{\Im}{\mathop{\mathrm{Im}}\nolimits}
+\renewcommand{\Re}{\mathop{\mathrm{Re}}\nolimits}
+\newcommand{\sign}{\mathop{\mathrm{sign}}\nolimits}
+%\newcommand{\arccot}{\mathop{\mathrm{arccot}}\nolimits}
+\newcommand{\const}{\mathop{\mathrm{const}}\nolimits}
+\newcommand{\Int}{\mathop{\mathrm{int}}\nolimits}
+\renewcommand{\grad}{\mathop{\mathrm{grad}}\nolimits}
+\newcommand{\rot}{\mathop{\mathrm{rot}}\nolimits}
+\renewcommand{\div}{\mathop{\mathrm{div}}\nolimits}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\divisible}{\;\mathop{\raisebox{-2pt}{\vdots}}\;}
+\newcommand{\conveq}{\stackrel{\text{сх.}}{\sim}}
+\NewDocumentCommand{\nras}{o}{\mathop{\mathrm{\not\rightrightarrows}}\nolimits\IfValueT{#1}{\limits_{#1}}}
+\NewDocumentCommand{\ras}{o}{\mathop{\mathrm{\rightrightarrows}}\nolimits\IfValueT{#1}{\limits_{#1}}}
+\NewDocumentCommand{\ra}{o}{\mathop{\mathrm{\rightarrow}}\nolimits\IfValueT{#1}{\limits_{#1}}}
+\newcommand{\p}{\ensuremath{\partial}}
+\DeclareRobustCommand{\divby}{%
+	\mathrel{\vbox{\baselineskip.65ex\lineskiplimit0pt\hbox{.}\hbox{.}\hbox{.}}}%
+}
+\usepackage{nicefrac}
+
+
+
+
+
+\let\oldforall\forall
+\renewcommand{\forall}{\oldforall\,}
+\let\oldexists\exists
+\renewcommand{\exists}{\oldexists\,}
+\let\leq\leqslant
+\let\geq\geqslant
+\let\le\leqslant
+\let\ge\geqslant
+
+\newcommand{\arsh}{\mathop{\mathrm{arsh}}\nolimits}
+\newcommand{\arch}{\mathop{\mathrm{arch}}\nolimits}
+\newcommand{\arth}{\mathop{\mathrm{arth}}\nolimits}
+\newcommand{\arcth}{\mathop{\mathrm{arcth}}\nolimits}
+
+
+%математические обозначения
+%\newcommand{\norm}[1]{\left\lVert #1 \right\rVert} %норма 
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\prob}{\mathrm{P}}
+\newcommand{\expect}{\mathrm{E}}
+
+
+% Цвета
+
+\newcommand{\white}[1]{\textcolor{white}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\orange}[1]{\textcolor{orange}{#1}}
+\newcommand{\black}[1]{\textcolor{black}{#1}}
+\newcommand{\brown}[1]{\textcolor{brown}{#1}}
+\definecolor{mygreen} {RGB} {56, 140, 70}
+\newcommand{\mygreen}[1]{\textcolor{mygreen}{#1}}
+\definecolor{myblue} {RGB} {45, 112, 179}
+\newcommand{\myblue}[1]{\textcolor{myblue}{#1}}
+\definecolor{mypurple}{RGB} {180, 3, 180}
+\newcommand{\mypurple}[1]{\textcolor{mypurple}{#1}}
+\definecolor{accentcolor} {RGB} {48, 68, 255}        % электрический синий из брендбука
+\newcommand{\accentcolor}[1]{\textcolor{accentcolor}{#1}}
+
+%Цвета из гайдбука
+\definecolor{colora}{RGB}{136, 119, 251} % categorical-06-light
+\newcommand{\colora}[1]{\textcolor{colora}{#1}}
+
+\definecolor{colorb}{RGB}{78, 166, 151} % categorical-24-light #4EA697
+\newcommand{\colorb}[1]{\textcolor{colorb}{#1}}
+
+\definecolor{colorc}{RGB}{235, 116, 115} % categorical-15-light
+\newcommand{\colorc}[1]{\textcolor{colorc}{#1}}
+
+\definecolor{colord}{RGB}{229, 119, 238} % categorical-14-light 
+\newcommand{\colord}[1]{\textcolor{colord}{#1}}
+
+\definecolor{colore}{RGB}{116, 194, 112} % categorical-16-light #74C270
+\newcommand{\colore}[1]{\textcolor{colore}{#1}}
+
+\definecolor{contourblue}{HTML}{775AFF} % Expert blue 500
+
+\definecolor{lowsurfblue}{HTML}{210B6A} % Expert blue 950
+
+
+% "Главные" цвета
+\definecolor{BaseBlack}{HTML}{141414} 
+\newcommand{\BaseBlack}[1]{\textcolor{BaseBlack}{#1}}
+\definecolor{BaseGrey}{HTML}{E6E6E6} 
+\newcommand{\BaseGrey}[1]{\textcolor{BaseGrey}{#1}}
+\definecolor{BaseGreen}{HTML}{00A651} 
+\newcommand{\BaseGreen}[1]{\textcolor{BaseGreen}{#1}}
+\definecolor{basegreen}{HTML}{00A651} 
+\newcommand{\basegreen}[1]{\textcolor{basegreen}{#1}}
+\definecolor{ExpertBlue}{HTML}{775AFF} 
+\newcommand{\ExpertBlue}[1]{\textcolor{ExpertBlue}{#1}}
+\definecolor{expblue}{HTML}{775AFF} 
+\newcommand{\expblue}[1]{\textcolor{expblue}{#1}}
+\definecolor{OptimisticLime}{HTML}{E3FF7C} 
+\newcommand{\OptimisticLime}[1]{\textcolor{OptimisticLime}{#1}}
+\definecolor{SureBlue}{HTML}{2CB9FF} 
+\newcommand{\SureBlue}[1]{\textcolor{SureBlue}{#1}}
+\definecolor{CareViolet}{HTML}{D9B8FE} 
+\newcommand{\CareViolet}[1]{\textcolor{CareViolet}{#1}}
+\definecolor{ExpertOrange}{HTML}{FF662C} 
+\newcommand{\ExpertOrange}[1]{\textcolor{ExpertOrange}{#1}}
+\definecolor{OptimisticTYellow}{HTML}{FFDD2D} 
+\newcommand{\OptimisticTYellow}[1]{\textcolor{OptimisticTYellow}{#1}}
+\definecolor{SurePink}{HTML}{FE68B9} 
+\newcommand{\SurePink}[1]{\textcolor{SurePink}{#1}}
+\definecolor{CareTiny}{HTML}{71C3CB} 
+\newcommand{\CareTiny}[1]{\textcolor{CareTiny}{#1}}
+
+% Оттенки
+
+\definecolor{BaseGrey0}{HTML}{FFFFFF} 
+\definecolor{BaseGrey50}{HTML}{F6F6F6} 
+\definecolor{BaseGrey100}{HTML}{E6E6E6}
+\definecolor{BaseGrey200}{HTML}{D1D1D1}
+\definecolor{BaseGrey300}{HTML}{B0B0B0}
+\definecolor{BaseGrey400}{HTML}{888888}
+\definecolor{BaseGrey500}{HTML}{6D6D6D}
+\definecolor{BaseGrey600}{HTML}{5D5D5D}
+\definecolor{BaseGrey700}{HTML}{4F4F4F}
+\definecolor{BaseGrey800}{HTML}{454545}
+\definecolor{BaseGrey900}{HTML}{3D3D3D}
+\definecolor{BaseGrey950}{HTML}{141414}
+\definecolor{BaseGrey1000}{HTML}{000000}
+
+\definecolor{BaseGreen50}{HTML}{EDFFF5} 
+\definecolor{BaseGreen100}{HTML}{D6FFEA}
+\definecolor{BaseGreen200}{HTML}{AFFFD5}
+\definecolor{BaseGreen300}{HTML}{71FFB6}
+\definecolor{BaseGreen400}{HTML}{2DFB90}
+\definecolor{BaseGreen500}{HTML}{02E570}
+\definecolor{BaseGreen600}{HTML}{00BF59}
+\definecolor{BaseGreen700}{HTML}{00A651}
+\definecolor{BaseGreen800}{HTML}{06753D}
+\definecolor{BaseGreen900}{HTML}{085F34}
+\definecolor{BaseGreen950}{HTML}{00361B}
+
+\definecolor{ExpertBlue50}{HTML}{F3F2FF} 
+\definecolor{ExpertBlue100}{HTML}{E9E8FF}
+\definecolor{ExpertBlue200}{HTML}{D5D4FF}
+\definecolor{ExpertBlue300}{HTML}{B8B1FF}
+\definecolor{ExpertBlue400}{HTML}{9485FF}
+\definecolor{ExpertBlue500}{HTML}{775AFF}
+\definecolor{ExpertBlue600}{HTML}{5F30F7}
+\definecolor{ExpertBlue700}{HTML}{521EE3}
+\definecolor{ExpertBlue800}{HTML}{4318BF}
+\definecolor{ExpertBlue900}{HTML}{39169C}
+\definecolor{ExpertBlue950}{HTML}{210B6A}
+
+\definecolor{OptimisticLime50}{HTML}{FBFFE5} 
+\definecolor{OptimisticLime100}{HTML}{F4FFC8}
+\definecolor{OptimisticLime200}{HTML}{E3FF7C}
+\definecolor{OptimisticLime300}{HTML}{D5FB5B}
+\definecolor{OptimisticLime400}{HTML}{C1F229}
+\definecolor{OptimisticLime500}{HTML}{A2D80A}
+\definecolor{OptimisticLime600}{HTML}{7EAD03}
+\definecolor{OptimisticLime700}{HTML}{5E8308}
+\definecolor{OptimisticLime800}{HTML}{4C670D}
+\definecolor{OptimisticLime900}{HTML}{405710}
+\definecolor{OptimisticLime950}{HTML}{203102}
+
+\definecolor{SureBlue50}{HTML}{EFF9FF} 
+\definecolor{SureBlue100}{HTML}{DEF1FF}
+\definecolor{SureBlue200}{HTML}{B6E4FF}
+\definecolor{SureBlue300}{HTML}{75D0FF}
+\definecolor{SureBlue400}{HTML}{2CB9FF}
+\definecolor{SureBlue500}{HTML}{06A2F1}
+\definecolor{SureBlue600}{HTML}{0081CE}
+\definecolor{SureBlue700}{HTML}{0067A7}
+\definecolor{SureBlue800}{HTML}{02578A}
+\definecolor{SureBlue900}{HTML}{084872}
+\definecolor{SureBlue950}{HTML}{062D4B}
+
+\definecolor{CareViolet50}{HTML}{FAF5FF} 
+\definecolor{CareViolet100}{HTML}{F3E8FF}
+\definecolor{CareViolet200}{HTML}{E8D5FF}
+\definecolor{CareViolet300}{HTML}{D9B8FE}
+\definecolor{CareViolet400}{HTML}{BE84FC}
+\definecolor{CareViolet500}{HTML}{A655F7}
+\definecolor{CareViolet600}{HTML}{9033EA}
+\definecolor{CareViolet700}{HTML}{7B22CE}
+\definecolor{CareViolet800}{HTML}{6921A8}
+\definecolor{CareViolet900}{HTML}{561C87}
+\definecolor{CareViolet950}{HTML}{3A0764}
+
+\definecolor{ExpertOrange50}{HTML}{FFF4ED} 
+\definecolor{ExpertOrange100}{HTML}{FFE5D4}
+\definecolor{ExpertOrange200}{HTML}{FFC8A8}
+\definecolor{ExpertOrange300}{HTML}{FFA171}
+\definecolor{ExpertOrange400}{HTML}{FF662C}
+\definecolor{ExpertOrange500}{HTML}{FE4811}
+\definecolor{ExpertOrange600}{HTML}{EF2E07}
+\definecolor{ExpertOrange700}{HTML}{C61E08}
+\definecolor{ExpertOrange800}{HTML}{9D1A0F}
+\definecolor{ExpertOrange900}{HTML}{7E1910}
+\definecolor{ExpertOrange950}{HTML}{440806}
+
+\definecolor{OptimisticTYellow50}{HTML}{FEFCE8} 
+\definecolor{OptimisticTYellow100}{HTML}{FFFAC2}
+\definecolor{OptimisticTYellow200}{HTML}{FFF189}
+\definecolor{OptimisticTYellow300}{HTML}{FFDD2D}
+\definecolor{OptimisticTYellow400}{HTML}{FDCD12}
+\definecolor{OptimisticTYellow500}{HTML}{ECB306}
+\definecolor{OptimisticTYellow600}{HTML}{CC8A02}
+\definecolor{OptimisticTYellow700}{HTML}{A36205}
+\definecolor{OptimisticTYellow800}{HTML}{864D0D}
+\definecolor{OptimisticTYellow900}{HTML}{723F11}
+\definecolor{OptimisticTYellow950}{HTML}{432005}
+
+\definecolor{SurePink50}{HTML}{FEF1F8} 
+\definecolor{SurePink100}{HTML}{FEE5F4}
+\definecolor{SurePink200}{HTML}{FECCE9}
+\definecolor{SurePink300}{HTML}{FFA3D7}
+\definecolor{SurePink400}{HTML}{FE68B9}
+\definecolor{SurePink500}{HTML}{F93B9C}
+\definecolor{SurePink600}{HTML}{E91979}
+\definecolor{SurePink700}{HTML}{CB0B5E}
+\definecolor{SurePink800}{HTML}{A70D4E}
+\definecolor{SurePink900}{HTML}{8B1043}
+\definecolor{SurePink950}{HTML}{560124}
+
+\definecolor{CareTiny50}{HTML}{F1FAFA} 
+\definecolor{CareTiny100}{HTML}{DBF1F2}
+\definecolor{CareTiny200}{HTML}{BBE3E6}
+\definecolor{CareTiny300}{HTML}{71C3CB}
+\definecolor{CareTiny400}{HTML}{55B1BB}
+\definecolor{CareTiny500}{HTML}{3995A1}
+\definecolor{CareTiny600}{HTML}{327988}
+\definecolor{CareTiny700}{HTML}{2E6470}
+\definecolor{CareTiny800}{HTML}{2D535D}
+\definecolor{CareTiny900}{HTML}{294650}
+\definecolor{CareTiny950}{HTML}{172E35}
+
+
+% Старые названия для backwards compatibility
+\definecolor{basegreen50}{HTML}{EDFFF5} 
+\definecolor{basegreen100}{HTML}{D6FFEA}
+\definecolor{basegreen200}{HTML}{AFFFD5}
+\definecolor{basegreen300}{HTML}{71FFB6}
+\definecolor{basegreen400}{HTML}{2DFB90}
+\definecolor{basegreen500}{HTML}{02E570}
+\definecolor{basegreen600}{HTML}{00BF59}
+\definecolor{basegreen700}{HTML}{00A651}
+\definecolor{basegreen800}{HTML}{06753D}
+\definecolor{basegreen900}{HTML}{085F34}
+\definecolor{basegreen950}{HTML}{00361B}
+
+\definecolor{expblue50}{HTML}{F3F2FF} 
+\definecolor{expblue100}{HTML}{E9E8FF}
+\definecolor{expblue200}{HTML}{D5D4FF}
+\definecolor{expblue300}{HTML}{B8B1FF}
+\definecolor{expblue400}{HTML}{9485FF}
+\definecolor{expblue500}{HTML}{775AFF}
+\definecolor{expblue600}{HTML}{5F30F7}
+\definecolor{expblue700}{HTML}{521EE3}
+\definecolor{expblue800}{HTML}{4318BF}
+\definecolor{expblue900}{HTML}{39169C}
+\definecolor{expblue950}{HTML}{210B6A}
+
+
+
+
+% Специальные цвета для всех окружений
+\definecolor{tstargrey} {RGB} {185,185,185}
+\definecolor{tstargray} {RGB} {185,185,185}
+\definecolor{tdarkgrey} {RGB} {150,150,150}
+\definecolor{tdarkgray} {RGB} {150,150,150}
+\definecolor{tinsightgray} {RGB} {230,230,230}
+\definecolor{tinsightgrey} {RGB} {230,230,230}
+\definecolor{tinsightpurple} {RGB} {228,198,230}
+\definecolor{tgray} {RGB} {199,199,199}
+\definecolor{tgrey} {RGB} {199,199,199}
+\definecolor{twhite} {RGB} {247, 247, 249} % ?
+\definecolor{tblue} {RGB} {48, 69, 255}
+\definecolor{tred} {RGB} {229,64,8} 
+\definecolor{tcreme}{RGB}{255, 249, 229}
+\definecolor{tyellow}{RGB}{255,228,150}
+\definecolor{tblack} {RGB} {221,221,221} % ?
+\definecolor{tlightblue} {RGB} {119,217,229} % categorical-01-light
+\definecolor{tlightblue12} {RGB} {96,135,220} % categorical-12-light
+\definecolor{tlinkcolor}{RGB} {96,135,220} % цвет ссылок
+
+
+\newcommand{\tblue}[1]{\textcolor{tblue}{#1}}
+\newcommand{\tred}[1]{\textcolor{tred}{#1}}
+\newcommand{\tblack}[1]{\textcolor{tblack}{#1}}
+\newcommand{\tgrey}[1]{\textcolor{tgrey}{#1}}
+\newcommand{\tdarkgrey}[1]{\textcolor{tdarkgrey}{#1}}
+\newcommand{\tcreme}[1]{\textcolor{tcreme}{#1}}
+\newcommand{\tyellow}[1]{\textcolor{tyellow}{#1}}
+\newcommand{\tlightblue}[1]{\textcolor{tlightblue}{#1}}
+
+\definecolor{tstarblue} {RGB} {48,68,255}
+\definecolor{tstarred} {RGB} {230,63,7}
+\definecolor{tstarblack} {RGB} {20,20,20}
+
+\newcommand{\tstarblue}[1]{\textcolor{tstarblue}{#1}}
+\newcommand{\tstarred}[1]{\textcolor{tstarred}{#1}}
+\newcommand{\tstarblack}[1]{\textcolor{tstarblack}{#1}}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  Оформление секций  %%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+% Стиль Heading 1
+\titleformat{\section}{\fontsize{20}{20}\HeadingI\boldmath\selectfont}{}{0em}{}
+\titlespacing{\section}{0pt}{32pt}{16pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+
+
+\makeatletter
+% Определяем "умный" вертикальный пробел как отдельную команду
+\newcommand{\smartvspace}{%
+	\par
+	\relax
+	\@ifnextchar{\begin}{\@smartvspace@checkex}{\vspace*{0 pt}}% Проверяем следующий токен
+}
+
+% Проверка, является ли следующее \begin{<<<<среда>>>>} одной из указанных сред
+\def\@smartvspace@checkex#1#2{
+	\def\@tempa{#2}
+	\def\@thenv{Th}
+	\def\@defenv{Def}
+	\def\@lemenv{Lem}
+	\def\@exenv{Ex}
+	\def\@qenv{Q}
+	\def\@ruleenv{Rule}
+	\def\@emptyenv{Empty}
+	\def\@corenv{Cor}
+	\def\@proofenv{Proof}
+	\def\@noteenv{Note}
+	\def\@algenv{Alg}
+	\def\@exerciseenv{Exercise}%
+	\def\@Pbenv{Pb}
+	\ifx\@tempa\@thenv
+	\vspace*{12pt}% Дополнительный отступ перед Th, итого 20 pt (8 pt базовый + 12 pt)
+	\else
+	\ifx\@tempa\@defenv
+	\vspace*{12pt}% Дополнительный отступ перед Def
+	\else
+	\ifx\@tempa\@lemenv
+	\vspace*{12pt}% Дополнительный отступ перед Lem
+	\else
+	\ifx\@tempa\@exenv
+	\vspace*{12pt}% Дополнительный отступ перед Ex
+	\else
+	\ifx\@tempa\@qenv
+	\vspace*{12pt}% Дополнительный отступ перед Q
+	\else
+	\ifx\@tempa\@ruleenv
+	\vspace*{12pt}% Дополнительный отступ перед Rule
+	\else
+	\ifx\@tempa\@emptyenv
+	\vspace*{12pt}% Дополнительный отступ перед Empty
+	\else
+	\ifx\@tempa\@corenv
+	\vspace*{12pt}% Дополнительный отступ перед Cor
+	\else
+	\ifx\@tempa\@proofenv
+	\vspace*{12pt}% Дополнительный отступ перед Proof
+	\else
+	\ifx\@tempa\@noteenv
+	\vspace*{12pt}% Дополнительный отступ перед Note
+	\else
+	\ifx\@tempa\@algenv
+	\vspace*{12pt}% Дополнительный отступ перед Alg
+	\else
+	\ifx\@tempa\@exerciseenv
+	\vspace*{12pt}% Дополнительный отступ перед Exercise
+	\else
+	\ifx\@tempa\@Pbenv
+	\vspace*{12pt}% Дополнительный отступ перед Pb
+	\else
+	\vspace*{0pt}%Я не слышал про elif
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\fi
+	\begin{#2}% Восстанавливаем среду корректно (эта строчка реально нужна)
+}
+\makeatother
+
+% Начало изменений. Написал Александр Засорин (курс Введение в Статистику), добавил в проект Шишкин Павел		
+% Здесь мы подготовим команду для Кастомного содержания
+% Usage: \briefcontentsaddsec{#1} внутри \section
+% Usage: \briefcontentsaddsubsec{#1} внутри \subsection
+\makeatletter
+% 1. Переменные для хранения содержимого файла
+\newcommand{\@briefcontentssubs}{}
+\newcommand{\@briefcontentssecs}{}
+\def\@briefcontentfirstelement{}
+% 2. Команда для вставки сохранённого содержимого
+\newcommand{\briefcontentssubsecs}[1][\empty]{%
+    \ifx#1\empty
+        \def\@briefcontentfirstelement{}
+    \else
+        \def\@briefcontentfirstelement{#1}
+    \fi
+    \begin{enumerate}%     
+    \@briefcontentssubs % Вставляем прочитанное ранее
+    \end{enumerate}%
+}
+\newcommand{\briefcontentssecs}[1][\empty]{%
+    \ifx#1\empty
+        \def\@briefcontentfirstelement{}
+    \else
+        \def\@briefcontentfirstelement{#1}
+    \fi
+    \begin{enumerate}% 
+    \@briefcontentssecs % Вставляем прочитанное ранее
+    \end{enumerate}%
+}
+% 3. Технические команды-хелперы
+\newcommand{\IfFirstSubsection}[2]{%
+\ifnum\value{subsection}=1%
+#1
+\else%
+#2
+\fi%
+}
+\newcommand{\IfFirstSection}[2]{%
+\ifnum\value{section}=1%
+#1
+\else%
+#2
+\fi%
+}
+\usepackage{catchfile}
+% 4. Чтение файлов в переменную
+\def\subsecfname{\jobname.subsectoc}
+\IfFileExists{\subsecfname}{%
+  \begingroup
+  \edef\@tempa{\endgroup % Закрываем группу для корректного чтения
+    \noexpand\CatchFileDef{\noexpand\@briefcontentssubs}{\subsecfname}{}}%
+  \@tempa % Выполняем чтение
+}{}
+\def\secfname{\jobname.sectoc}
+\IfFileExists{\secfname}{%
+  \begingroup
+  \edef\@tempa{\endgroup % Закрываем группу для корректного чтения
+    \noexpand\CatchFileDef{\noexpand\@briefcontentssecs}{\secfname}{}}%
+  \@tempa % Выполняем чтение
+}{}
+
+% 6. Открываем файлы на перезапись (старые данные уже сохранены в \@savedcontent)
+\newwrite\@subsecfile
+\immediate\openout\@subsecfile=\subsecfname
+\newwrite\@secfile
+\immediate\openout\@secfile=\secfname
+
+% 7. Подготавливаем команды для записи в файл с раскрытием аругмента
+\newcommand{\briefcontents@writesubsec}[1]{%
+  \protected@write\@subsecfile{}{#1}%
+%  \protected@write\@subsecfile{}{\\}%
+}
+\newcommand{\briefcontents@writesec}[1]{%
+  \protected@write\@secfile{}{#1}%
+}
+% 8. Главное: формат вывода содержания!
+\newcommand{\briefcontentsaddsubsec}[1]{%
+	\briefcontents@writesubsec{%
+		\string\item[%
+		\string\hyperlink{subsec:\arabic{section}.\number\numexpr\value{subsection}-1\relax}%
+		{\arabic{subsection}.}] %
+		\string\hyperlink{subsec:\arabic{section}.\number\numexpr\value{subsection}-1\relax}{			
+			#1}
+		\IfFirstSubsection{\string\@briefcontentfirstelement}{}%
+	}
+}
+\newcommand{\briefcontentsaddsec}[1]{%
+	\briefcontents@writesec{%
+		\string\item[%
+		\string\hyperlink{sec:\arabic{section}}{\arabic{section}.}]%
+		\string\hyperlink{sec:\arabic{section}}{
+			#1}
+		\IfFirstSection{\string\@briefcontentfirstelement}{}%
+	}
+}
+
+% 9. Осталось заинжектить в \subsection и \section команды
+\let\oldsection\section
+\RenewDocumentCommand{\section}{s o m}{%
+\IfBooleanTF{#1}{%
+	\oldsection*{#3}% \section*
+}{%
+    \addtocounter{section}{1}\hypertarget{sec:\arabic{section}}{}\addtocounter{section}{-1}% ставим гиперссылку
+    % Отображаем в зависимости от аргументов
+	\IfValueTF{#2}
+	{%
+		\ifthenelse{\equal{#2}{notasks}}%
+    	{\oldsection{#3}}%
+    	{\oldsection[#2]{#3}}%
+  	}%
+  	{%
+  		\oldsection{#3}%
+  	}%
+    \briefcontentsaddsec{#3}% добавляем в файл
+}
+\vspace*{12pt}% Базовый отступ 12 pt для всех случаев
+\smartvspace% Добавляем умный пробел после заголовка
+}
+
+\makeatother
+
+% Конец изменений. Написал Александр Засорин (курс Введение в Статистику), добавил в проект Шишкин Павел
+        
+
+% Стиль Heading 2
+\titleformat{\subsection}{\fontsize{12}{12}\HeadingII\selectfont\MakeUppercase}{\thesubsection.~}{0em}{}
+%\titlespacing{\subsection}{0pt}{20pt}{12pt}
+\titlespacing{\subsection}{0pt}{20pt}{0pt} % последний пробел перенесен отсюда в определение ниже  
+\renewcommand{\thesubsection}{\arabic{subsection}}
+
+% Добавление ссылок на все subsection, кроме тех, где в необязательном аргументе написано notasks, а также запись этих subsection в файлы ответов и указаний. 
+% Это ломает subsection*, но что поделать
+\newcounter{subsectionLinkFlag}
+\setcounter{subsectionLinkFlag}{1}
+\newcommand{\subsectionLinksOff}{\setcounter{subsectionLinkFlag}{0}}
+
+\newcounter{nosolutionfilescounter}
+\makeatletter
+\@ifpackagewith{answers}{nosolutionfiles}{\setcounter{nosolutionfilescounter}{0}}{%
+\setcounter{nosolutionfilescounter}{1}%
+}
+\makeatother
+
+\let\oldsubsection\subsection
+\RenewDocumentCommand{\subsection}{s o m}{%
+	\IfBooleanTF{#1}{%
+		\oldsubsection*{#3}% \subsection*
+		\vspace*{12pt}% Базовый отступ 12 pt для всех случаев
+		\smartvspace% Добавляем умный пробел после заголовка
+	}
+    \ifthenelse{\equal{#2}{notasks} \or \equal{\value{nosolutionfilescounter}}{0}}{}
+		{%
+			\leavevmode
+			\Writetofile{solutions}{\protect\hyperlink{subsec:\arabic{section}.\thesubsection}{\fontsize{12}{12}\HeadingII{#3}}\protect\par}%
+			\Writetofile{answers}{\protect\hyperlink{subsec:\arabic{section}.\thesubsection}{\fontsize{12}{12}\HeadingII{#3}}\protect\par}%
+			\Writetofile{tasks}{\protect\hyperlink{subsec:\arabic{section}.\thesubsection}{\fontsize{12}{12}\HeadingII{#3}}\protect\par}%
+		}%
+	{
+		\ifthenelse{\equal{\thesubsectionLinkFlag}{1}}
+		{
+			\IfValueTF{#2}
+			{%
+				\ifthenelse{\equal{#2}{notasks}}%
+				{\hypertarget{subsec:\arabic{section}.\thesubsection}{\oldsubsection{#3}}}%
+				{\hypertarget{subsec:\arabic{section}.\thesubsection}{\oldsubsection[#2]{#3}}}%
+			}%
+			{%
+				\hypertarget{subsec:\arabic{section}.\thesubsection}{\oldsubsection{#3}}
+			}%
+		}%
+		{%
+			\IfValueTF{#2}
+			{%
+				\ifthenelse{\equal{#2}{notasks}}
+				{\oldsubsection{#3}}
+				{\oldsubsection[#2]{#3}}
+			}%
+			{%
+				\oldsubsection{#3}
+			}%
+			
+		}%
+  	\briefcontentsaddsubsec{#3}% добавляем в файл
+    \vspace*{12pt}% Базовый отступ 12 pt для всех случаев
+  	\smartvspace% Добавляем умный пробел после заголовка
+}
+}
+%\renewcommand{\subsection}[1]{\hypertarget{subsec:\arabic{section}.\thesubsection}{\oldsubsection{#1}}}
+
+% В случае если все задачи вместе без разбиения, просто добавляется ссылка без записи в файл.
+\newcommand{\TasksTogether}
+{%
+	\RenewDocumentCommand{\subsection}{s o m}{%
+		\IfBooleanTF{##1}{%
+			\oldsubsection*{##3}% \subsection*
+			\vspace*{12pt}% Базовый отступ 12 pt для всех случаев
+			\smartvspace% Добавляем умный пробел после заголовка
+		}
+		{%
+			\hypertarget{subsec:\arabic{section}.\thesubsection}{\oldsubsection[##2]{##3}}%
+			\vspace*{12pt}% Базовый отступ 12 pt для всех случаев
+			\smartvspace% Добавляем умный пробел после заголовка
+		}
+	}
+}
+
+
+
+
+% Стиль Heading 3
+%\titleformat{\subsubsection}{\fontsize{11}{11}\HeadingIII\boldmath}{}{0em}{}
+%\titlespacing{\subsubsection}{0pt}{20pt}{8pt}
+%% \titlespacing{\subsubsection}{0pt}{15pt}{8pt}% было так
+%% 10pt в первом
+
+% Перехватываем оригинальную команду \subsubsection
+\let\oldsubsubsection\subsubsection
+\RenewDocumentCommand{\subsubsection}{s o m}{%
+\IfBooleanTF{#1}{%
+	\oldsubsubsection*{#3}% \subsubsection*
+	\vspace*{8pt}% Базовый отступ 8 pt для всех случаев
+	\smartvspace% Добавляем умный пробел после заголовка
+}
+{
+	\IfValueTF{#2}
+	{%
+		\oldsubsubsection[#2]{#3}% Вызываем оригинальный \subsubsection
+		\vspace*{8pt}% Базовый отступ 8 pt для всех случаев
+		\smartvspace% Добавляем умный пробел после заголовка
+	}%
+	{%
+		\oldsubsubsection{#3}% Вызываем оригинальный \subsubsection
+		\vspace*{8pt}% Базовый отступ 8 pt для всех случаев
+		\smartvspace% Добавляем умный пробел после заголовка
+	}%
+}
+}
+
+
+% Настройка стиля \subsubsection
+\titleformat{\subsubsection}{\fontsize{11}{11}\selectfont\bfseries}{}{0em}{}
+\titlespacing{\subsubsection}{0pt}{20pt}{0pt} % Отступ снизу 0 pt, т.к. управляем через \smartvspace, но можно править и его
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Размер левой колонки: 
+\newlength{\LeftColumnWidth}
+\setlength{\LeftColumnWidth}{87pt} 
+\newlength{\RightColumnWidth}
+\setlength{\RightColumnWidth}{\textwidth-\LeftColumnWidth}
+
+
+
+
+
+
+
+
+
+% Замечания на полях
+\reversemarginpar % замечания на полях слева
+%\definecolor{asidepurple}{RGB}{219,68,232}
+\definecolor{asidepurple}{HTML}{FE68B9}
+% Замечания выравниваются по левому краю
+\usepackage{ragged2e} % [document] -- все выравнивается по левому краю
+\renewcommand*{\raggedrightmarginnote}{\RaggedRight}
+\NewDocumentCommand{\sidenote}{O{} m O{0pt}}
+{\ifstrempty{#1}
+  {\marginnote{\raggedrightmarginnote\setstretch{1}\fontsize{8}{12}\selectfont\color{tdarkgray}#2}[#3]}
+  {$\textcolor{asidepurple}{^#1}$\marginnote{\raggedrightmarginnote\setstretch{1}$\textcolor{asidepurple}{^#1}$\fontsize{8}{12}\selectfont\color{tdarkgray}#2}[#3]}}
+
+
+
+
+\renewcommand*{\raggedleftmarginnote}{\RaggedLeft}
+\NewDocumentCommand{\pointsSidenote}{O{} m O{0pt}}
+{\ifthenelse{\equal{\theForAsistantsHiderFlag}{1}}{}{\ifstrempty{#1}{\marginnote{\raggedleftmarginnote\setstretch{1}\fontsize{8}{12}\selectfont\color{tdarkgray}#2}[#3]}
+  {$\textcolor{asidepurple}{^#1}$\marginnote{\raggedleftmarginnote\setstretch{1}$\textcolor{asidepurple}{^#1}$\fontsize{8}{12}\selectfont\color{tdarkgray}#2}[#3]}}}
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  Окружения в рамках  %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[framemethod=tikz, usetwoside=false]{mdframed} % для рамок
+
+%%%%%%%%%%%%%%%%%
+% Исправление footnote в mdframed
+%%%%%%%%%%%%%%%%%
+\usepackage{tablefootnote} 
+\makeatletter 
+\AfterEndEnvironment{mdframed}{%
+ \tfn@tablefootnoteprintout% 
+ \gdef\tfn@fnt{0}% 
+}
+\makeatother 
+
+% Проверка, что внутри mdframed
+\newif\ifinmdframed
+\AtBeginEnvironment{mdframed}{\inmdframedtrue}
+
+% Если внутри, сделать tablefootnote.
+\let\oldfootnote\footnote
+\renewcommand{\footnote}[2][]{%
+\ifinmdframed %
+\tablefootnote[#1]{#2} %
+\else %
+\ifstrempty{#1}{\oldfootnote{#2}}{\oldfootnote[#1]{#2}}
+\fi %
+}
+%%%%%%%%%%%%%%%%%%
+
+
+% Длины
+
+% Расстояние между вертикальной чертой и текстом 3,6 мм	
+\newlength{\WidthToTextFromLine}
+\setlength{\WidthToTextFromLine}{10pt}
+\newlength{\TheoremLineWidth}
+\setlength{\TheoremLineWidth}{1pt}
+\newlength{\WidthToText}
+\setlength{\WidthToText}{\LeftColumnWidth+\WidthToTextFromLine+\TheoremLineWidth}
+
+% Высота коробки, в которой тип окружения, и высота названия
+\newlength{\TheoremBoxHeight}
+\setlength{\TheoremBoxHeight}{18pt}
+\newlength{\ProblemBoxHeight}
+\setlength{\ProblemBoxHeight}{18pt}
+\newlength{\TheoremBoxBorderWidth}
+\setlength{\TheoremBoxBorderWidth}{1pt}
+
+% Расстояния до и после окружений с теоремами
+\newlength{\SkipBeforeTh}
+\setlength{\SkipBeforeTh}{1.5\parskip}
+\newlength{\SkipAfterTh}
+\setlength{\SkipAfterTh}{0\parskip}
+
+% Вентиляторы!
+\newlength{\StarHeight}
+\setlength{\StarHeight}{4.5pt}
+\newlength{\StarWidth}
+\setlength{\StarWidth}{22pt}
+\newlength{\StarRadius}
+\setlength{\StarRadius}{2.25pt}
+\newlength{\StarIndent}
+\setlength{\StarIndent}{3pt}
+\newlength{\StarIndentFromLine}
+\setlength{\StarIndentFromLine}{\LeftColumnWidth-\StarIndent-\StarWidth/2}
+\newlength{\LeftMargin}
+\setlength{\LeftMargin}{\StarIndent+\StarWidth/2 + \TheoremBoxBorderWidth} % он вычисляется так криво, из-за того как рисуется коробка со звездами
+\newlength{\RightMargin}
+\setlength{\RightMargin}{\LeftColumnWidth-\LeftMargin}
+\newlength{\RightMarginSol}
+\setlength{\RightMarginSol}{.5\LeftColumnWidth+1.5pt}
+
+
+% Картинки для вентиляторов
+\tikzset{
+	starbox/.style={
+		rectangle,minimum width=\StarWidth,minimum height=\StarHeight, text centered, line width = 0pt, color=white,	overlay},
+	textbox/.style={
+		rectangle,draw=black,minimum width=\LeftColumnWidth,minimum height=\TheoremBoxHeight, text centered, line width = 1pt,
+		overlay},
+	insightbox/.style={
+		rectangle, fill=tinsightgray,minimum width=\LeftColumnWidth,minimum height=\TheoremBoxHeight, text centered, line width = 1pt,
+		overlay},
+	starrectangle/.pic = {
+		\draw[fill=white](0,-.5\StarHeight) rectangle(\StarWidth,.5\StarHeight);
+	},
+	bluestar/.pic = {
+		\draw[pic actions,line width = .5pt,line cap=round] \foreach \n in {1,...,6}{(0,0)--({\StarRadius*cos(30+\n*60)},{\StarRadius*sin(30+\n*60)})};
+	},
+	redstar/.pic = {
+		\draw[pic actions,line width = .5pt,line cap=round] \foreach \n in {1,...,8}{(0,0)--({\StarRadius*cos(\n*45)},{\StarRadius*sin(\n*45)})};
+	},
+	blackstar/.pic = {
+		\draw[pic actions,line width = .5pt,line cap=round] \foreach \n in {1,...,10}{(0,0)--({\StarRadius*cos(18+\n*36)},{\StarRadius*sin(18+\n*36)})};
+	},
+}
+
+
+% Связь аргумента и нарисованных звездочек: если в аргументе есть blue -- синяя звездочка рисуется и т.д.
+\NewDocumentCommand{\DrawBlueStar}{ >{\SplitArgument{2}{,}}m}
+{\drawBlueStar #1}
+
+\NewDocumentCommand{\drawBlueStar}{m m m}
+{\ifthenelse{\equal{blue}{#1}}
+	{\pic[xshift=4pt,color=tstarblue]{bluestar};}
+	{\ifthenelse{\equal{blue}{#2}}
+		{\pic[xshift=4pt,color=tstarblue]{bluestar};}
+		{\ifthenelse{\equal{blue}{#3}}
+			{\pic[xshift=4pt,color=tstarblue]{bluestar};}
+			{\pic[xshift=4pt,color=tstargray]{bluestar};}}}}
+
+\NewDocumentCommand{\DrawRedStar}{ >{\SplitArgument{2}{,}}m}
+{\drawRedStar #1}
+
+\NewDocumentCommand{\drawRedStar}{m m m}
+{\ifthenelse{\equal{red}{#1}}
+	{\pic[xshift=11pt,color=tstarred]{redstar};}
+	{\ifthenelse{\equal{red}{#2}}
+		{\pic[xshift=11pt,color=tstarred]{redstar};}
+		{\ifthenelse{\equal{red}{#3}}
+			{\pic[xshift=11pt,color=tstarred]{redstar};}
+			{\pic[xshift=11pt,color=tstargray]{redstar};}}}}
+
+\NewDocumentCommand{\DrawBlackStar}{ >{\SplitArgument{2}{,}}m}
+{\drawBlackStar #1}
+
+\NewDocumentCommand{\drawBlackStar}{m m m}
+{\ifthenelse{\equal{black}{#1}}
+	{\pic[xshift=18pt,color=tstarblack]{blackstar};}
+	{\ifthenelse{\equal{black}{#2}}
+		{\pic[xshift=18pt,color=tstarblack]{blackstar};}
+		{\ifthenelse{\equal{black}{#3}}
+			{\pic[xshift=18pt,color=tstarblack]{blackstar};}
+			{\pic[xshift=18pt,color=tstargray]{blackstar};}}}}
+
+
+
+
+\NewDocumentCommand{\DrawStars}{m}{
+\tikz{\DrawBlueStar{#1};\DrawRedStar{#1};\DrawBlackStar{#1};}
+}
+
+
+
+
+
+\newcounter{widecounter}
+\setcounter{widecounter}{0}
+
+
+% Подпись плашки: между названием и номером явный пробел
+% (иначе при LetterSpace у EnvLabel «УТВЕРЖДЕНИЕ1» слипается).
+\newcommand{\EnvBoxLabel}[2]{%
+	{\EnvLabel\MakeUppercase{#1}}%
+	\ifstrempty{#2}{}{\hspace{0.7em}{\EnvLabel #2}}%
+}
+
+% Цветные окружения, кроме задач
+\NewDocumentEnvironment{TheoremStyleEnv}{m m m m m O{black} O{center} O{true}}
+{
+	% Title
+	\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+	{\ifstrempty{#1}
+		{\mdfsetup{frametitle={\bfseries\hspace{\LeftColumnWidth}\white{А}}}}
+		{\mdfsetup{frametitle={\boldmath \bfseries \hspace{\LeftColumnWidth}#1}}}}
+	{\ifstrempty{#1}
+		{}
+		{\mdfsetup{frametitle={\boldmath \bfseries #1}}}}
+	% Stars
+	\ifstrempty{#2} % check if there are stars
+	{% with stars
+		\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+		{\mdfsetup{
+				extra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth+1pt,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox]{};
+				},
+				singleextra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				},
+				firstextra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				},
+				leftmargin=0cm,
+				frametitlebelowskip=.5\TheoremBoxHeight,
+				innerrightmargin=-\RightMargin,
+		}}
+		{\mdfsetup{
+				extra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth+1pt,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox]{};
+				},
+				singleextra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				},
+				firstextra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				},
+				leftmargin=\LeftMargin,
+				frametitlebelowskip=.5\TheoremBoxHeight,
+				innerrightmargin=0cm,
+		}}
+	}
+	{% without stars
+		\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+		{\mdfsetup{
+				extra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth+1pt,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox]{};
+				},
+				singleextra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {
+						\tikz{
+							\pic{starrectangle};
+							\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+					}};
+				},
+				firstextra={
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {
+						\tikz{
+							\pic{starrectangle};
+							\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+					}};
+				},
+				leftmargin=0cm,
+				frametitlebelowskip=.5\TheoremBoxHeight,
+				innerrightmargin=-\RightMargin,
+		}}
+		{\mdfsetup{
+			extra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth+1pt,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox]{};
+			},
+			singleextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {
+					\tikz{
+						\pic{starrectangle};
+						\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+						}};
+			},
+			firstextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {
+					\tikz{
+						\pic{starrectangle};
+						\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+				}};
+			},
+			leftmargin=\LeftMargin,
+			frametitlebelowskip=.5\TheoremBoxHeight,
+			innerrightmargin=0cm,
+		}}
+	}
+	\mdfsetup{innerleftmargin=\WidthToTextFromLine,
+		rightmargin=\RightMargin,
+		skipabove=\SkipBeforeTh,
+		skipbelow=\SkipAfterTh,
+		innertopmargin=4.1pt,
+		innerbottommargin=4pt,
+		frametitleaboveskip=.24\TheoremBoxHeight,
+		frametitlefont=\color{black},
+		frametitlerule=false,
+		backgroundcolor=white,
+		linewidth=\TheoremLineWidth,
+		topline = false,
+		leftline = #8,
+		bottomline = false,
+		rightline = false,
+		linecolor=#6,
+		%startcode=\leavevmode,
+		}
+	\begin{mdframed}[]\relax%
+}
+{\end{mdframed}}
+
+
+
+% Окружения типа "ключевая идея" в гайде
+
+\NewDocumentEnvironment{InsightStyleEnv}{m m m m m O{tinsightpurple}}
+{
+	% Title
+	\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+	{\ifstrempty{#1}{\mdfsetup{frametitle={\bfseries\hspace{\LeftColumnWidth}\white{А}}}}{\mdfsetup{frametitle={\boldmath \bfseries \hspace{\LeftColumnWidth}#1}}}}
+	{\ifstrempty{#1}{}{\mdfsetup{frametitle={\boldmath \bfseries #1}}}}
+	% Stars
+	\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+	{\mdfsetup{
+			extra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth+1pt,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[insightbox,draw=none, line width=0pt] {};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox]{};
+			},
+			singleextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[insightbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {};
+			},
+			firstextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[insightbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {};
+			},
+			leftmargin=0cm,
+			frametitlebelowskip=.5\TheoremBoxHeight,
+			innerrightmargin=-\RightMargin,
+	}}
+	{\mdfsetup{
+			extra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth+1pt,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[insightbox,draw=none, line width=0pt] {};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox]{};
+			},
+			singleextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[insightbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {};
+			},
+			firstextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[insightbox, draw=#6] {\EnvBoxLabel{#3}{#4}};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {};
+			},
+			leftmargin=\LeftMargin,
+			frametitlebelowskip=.5\TheoremBoxHeight,
+			innerrightmargin=0cm,
+	}}
+	\mdfsetup{
+		innerleftmargin=\WidthToTextFromLine,
+		rightmargin=\RightMargin,
+		skipabove=\SkipBeforeTh,
+		skipbelow=\SkipAfterTh,
+		innertopmargin=4.1pt,
+		innerbottommargin=4pt,
+		frametitleaboveskip=.24\TheoremBoxHeight,
+		frametitlefont=\color{black},
+		frametitlerule=false,
+		backgroundcolor=white,
+		linewidth=\TheoremLineWidth,
+		topline = false,
+		leftline = true,
+		linecolor=tinsightgray,
+		bottomline = false,
+		rightline = false,
+		linecolor=#6,
+	}
+	\begin{mdframed}[]\relax%
+	}
+	{\end{mdframed}}
+
+
+
+
+% Окружения со стрелкой (см. гайд)
+
+\tikzset{
+arrowbox/.style={
+  rectangle, fill=tarrowgray,minimum width=\LeftColumnWidth,minimum height=\TheoremBoxHeight, text centered, line width = 1pt,
+  overlay},
+  tarrow/.pic = {
+    \draw[pic actions,line width = 1pt, color=white] (0,0)--({57pt},{0});
+    \draw[pic actions,line width = .9pt, color=white, line cap=round] ({54pt},{-4pt}) -- ({58pt},{0pt});
+    \draw[pic actions,line width = .9pt, color=white, line cap=round] ({54pt},{4pt}) -- ({58pt},{0pt});
+  },
+}
+
+\definecolor{tarrowgray} {RGB} {200, 200, 200}
+\definecolor{tarrowgrey} {RGB} {200, 200, 200}
+
+\NewDocumentEnvironment{ArrowStyleEnv}{m m m m m O{tarrowgray}}
+{
+  % Title
+  \ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+  {\ifstrempty{#1}{\mdfsetup{frametitle={\bfseries\hspace{\LeftColumnWidth}\white{А}}}}{\mdfsetup{frametitle={\boldmath \bfseries \hspace{\LeftColumnWidth}#1}}}}
+  {\ifstrempty{#1}{}{\mdfsetup{frametitle={\boldmath \bfseries #1}}}}
+  % Stars
+  \ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+  {\mdfsetup{
+      extra={
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[arrowbox,draw=none, line width=0pt] {};
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox]{};
+      },
+      singleextra={
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[arrowbox, draw=#6] {\tikz{%
+            \pic{tarrow};
+        }};
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {};
+      },
+      firstextra={
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[arrowbox, draw=#6] {\tikz{%
+            \pic{tarrow};%
+        }};
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {};
+      },
+      leftmargin=0cm,
+      frametitlebelowskip=.5\TheoremBoxHeight,
+      innerrightmargin=-\RightMargin,
+  }}
+  {\mdfsetup{
+      extra={
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[arrowbox,draw=none, line width=0pt] {};
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox]{};
+      },
+      singleextra={
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[arrowbox, draw=#6] {\tikz{%
+            \pic{tarrow};%
+        }};
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {};
+      },
+      firstextra={
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[arrowbox, draw=#6] {\tikz{%
+            \pic{tarrow};%
+        }};
+        \path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {};
+      },
+      leftmargin=\LeftMargin,
+      frametitlebelowskip=.5\TheoremBoxHeight,
+      innerrightmargin=0cm,
+  }}
+  \mdfsetup{
+    innerleftmargin=\WidthToTextFromLine,
+    rightmargin=\RightMargin,
+    skipabove=\SkipBeforeTh,
+    skipbelow=\SkipAfterTh,
+    innertopmargin=4.1pt,
+    innerbottommargin=4pt,
+    frametitleaboveskip=.24\TheoremBoxHeight,
+    frametitlefont=\color{black},
+    frametitlerule=false,
+    backgroundcolor=white,
+    linewidth=\TheoremLineWidth,
+    topline = false,
+    leftline = true,
+    linecolor=#6,
+    bottomline = false,
+    rightline = false,
+  }
+  \begin{mdframed}[]\relax%
+  }
+  {\end{mdframed}}
+
+
+
+
+
+
+
+% Не цветные окружения ("акцент текстовый" в гайде)
+
+\tikzset{
+	textnonumbox/.style={
+		rectangle,draw=none,minimum width=\LeftColumnWidth,minimum height=\TheoremBoxHeight, text width=\LeftColumnWidth, text centered, line width = 1pt,
+		overlay}, % Раньше было align=left вместо text centered
+}
+
+\NewDocumentEnvironment{SolutionStyleEnv}{m m m m O{}}
+{
+	% Title
+	\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+	{\ifstrempty{#1}
+		{\mdfsetup{frametitle={\bfseries\hspace{\LeftColumnWidth}\white{А}}}}
+		{\mdfsetup{frametitle={\boldmath \bfseries \hspace{\LeftColumnWidth}#1}}}}
+	{\ifstrempty{#1}
+		{}
+		{\mdfsetup{frametitle={\boldmath \bfseries #1}}}}
+	% Stars
+	\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+	{\mdfsetup{
+			extra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth+1pt,-.5*\TheoremBoxHeight)$)node[textnonumbox,draw=none, line width=0pt] {};
+			},
+			singleextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth+1pt,-.5*\TheoremBoxHeight)$)node[textnonumbox] {\EnvLabel \MakeUppercase{#2}};
+			},
+			firstextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth+1pt,-.5*\TheoremBoxHeight)$)node[textnonumbox] {\EnvLabel \MakeUppercase{#2}};
+			},
+			leftmargin=0cm,
+			frametitlebelowskip=.5\TheoremBoxHeight,
+			innerrightmargin=-\RightMarginSol,
+			innerleftmargin=1pt,
+	}}
+	{\mdfsetup{
+			extra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth+1pt,.5*\TheoremBoxHeight)$)node[textnonumbox,draw=none, line width=0pt] {};
+			},
+			singleextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight)$)node[textnonumbox] {\EnvLabel \MakeUppercase{#2}};
+			},
+			firstextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight)$)node[textnonumbox] {\EnvLabel \MakeUppercase{#2}};
+			},
+			leftmargin=.5\LeftColumnWidth,
+			frametitlebelowskip=0cm,
+			innerrightmargin=0cm,
+			innerleftmargin=\WidthToTextFromLine,
+	}}
+	\mdfsetup{rightmargin=\RightMarginSol,
+		skipabove=#3,
+		skipbelow=#4,
+		innertopmargin=5.15pt,
+		innerbottommargin=0pt,
+		frametitleaboveskip=.25\TheoremBoxHeight,
+		frametitlefont=\color{black},
+		frametitlerule=false,
+		backgroundcolor=white,
+		linewidth=\TheoremLineWidth,
+		topline = false,
+		leftline = false,
+		bottomline = false,
+		rightline = false,
+		linecolor=black,
+	}
+	\begin{mdframed}[]\relax%
+	}
+	{\end{mdframed}}
+
+
+
+
+
+
+
+
+
+
+% Это часть 
+\NewDocumentEnvironment{EmptyEnv}{}
+{
+	%\ifthenelse{mdfsingleframe}{\mdfsetup{skipbelow=-\TheoremBoxHeight,}}
+	\mdfsetup{
+		extra={
+			\path let \p1=(P), \p2=(O) in ($(\x2,0)-(.5*\LeftColumnWidth+1pt-3pt,0*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[, line width=0pt] {};
+		},
+		singleextra={
+			\path let \p1=(P), \p2=(O) in ($(\x2,0)-(.5*\LeftColumnWidth-3pt,.0*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[] {};
+		},
+		firstextra={
+			\path let \p1=(P), \p2=(O) in ($(\x2,0)-(.5*\LeftColumnWidth-3pt,.0*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[] {};
+		}
+	}
+	\mdfsetup{innerleftmargin=\WidthToTextFromLine,
+		aftersingleframe=\vspace{-.7\TheoremBoxHeight},
+		rightmargin=\RightMarginSol,
+		skipabove=\parskip, % 1 pt
+		%skipbelow=#4,
+		leftmargin=.5\LeftColumnWidth,
+		innerrightmargin=0cm,
+		innertopmargin=5.15pt,
+		backgroundcolor=white,
+		linewidth=\TheoremLineWidth,
+		topline = false,
+		leftline = false,
+		bottomline = false,
+		rightline = false,
+		linecolor=black,
+	}
+	\begin{mdframed}[]\relax%
+	}
+	{\end{mdframed}}
+
+
+\newenvironment{Aside}
+{\begin{EmptyEnv}\relax}
+	{\end{EmptyEnv}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Для выделения новых терминов
+\newcommand{\newterm}[1]{\textsw{#1}} %
+
+\renewcommand{\emph}[1]{{\textit{#1}}} %
+
+
+% Почти окружения 
+\newcommand{\Python}[2][Проверить в Colab]{\par\href{#2}{\noindent\raisebox{-.29\height}{\includegraphics[scale=0.2]{Python.png}}~#1}\par}
+
+%\newcommand{\Ans}[1]{\vspace{-\parskip}\textbf{Ответ:} #1 \par} %\ifthenelse{\equal{\thecolorbrown}{1}}{\textcolor{brown}{\textbf{Ответ:} #1}}{\textbf{Ответ:} #1}
+
+%\newcommand{\Note}[1][]{\noindent\emph{Замечание. #1}}
+%\newcommand{\Exercise}[1][]{\noindent\emph{Упражнение. #1}}
+
+
+\newenvironment{NoteM}[1][]{\color{accentcolor} #1}{}
+
+
+
+
+
+% Это утверждения для файла по логике нулевого модуля
+\newenvironment{Statement}
+{\savenotes\begin{center} \it}
+	{\end{center}\spewnotes}
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%
+%  Ссылки  %
+%%%%%%%%%%%%
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=tlinkcolor,
+	%filecolor=magenta,      
+	urlcolor=tlinkcolor,
+}
+
+\usepackage{footnotehyper} % для ссылок
+\usepackage[safe]{silence} %чтобы hyperref не бухтел на математику
+\WarningFilter{hyperref}{math shift}
+
+% Это нужно, чтобы делать ссылки на задачи
+\let\oldhypertarget\hypertarget
+\renewcommand{\hypertarget}[2]{
+	\label{ht@#1}					% Set a \label
+	\oldhypertarget{#1}{#2}			% Set regular \hypertarget
+}
+
+\usepackage{nameref} %для ссылок на разделы
+
+% Подчеркивание пунктиром hyperlink
+%\makeatletter
+%\UL@protected\def\linkdashuline{\leavevmode \bgroup\UL@setULdepth
+%\ifx\UL@on\UL@onin \advance\ULdepth2\p@\fi
+%\markoverwith{\kern.13em\vtop{\kern\ULdepth \color{tlinkcolor}\hrule width .3em height .7pt}%
+%\kern.13em}\ULon}
+%\makeatother
+
+% Подчеркивание сплошной линией hyperlink
+%\makeatletter
+%\UL@protected\def\linkdashuline{\leavevmode \bgroup\UL@setULdepth
+%\ifx\UL@on\UL@onin \advance\ULdepth2\p@\fi
+%\markoverwith{\kern.0em\vtop{\kern\ULdepth \color{tlinkcolor}\hrule width .3em height .4pt}%
+%\kern.0em}\ULon}
+%\makeatother
+
+% Переопределение hyperlink на случай, если ссылка не работает
+\let\oldhyperlink\hyperlink
+\makeatletter
+%\renewcommand{\hyperlink}[2]{\ifcsname r@ht@#1\endcsname\linkdashuline{\oldhyperlink{#1}{#2}}\else\emph{#2}\fi}
+\renewcommand{\hyperlink}[2]{\ifcsname r@ht@#1\endcsname\oldhyperlink{#1}{#2}\else{\emph{#2}}\fi}
+\makeatother
+
+% Команда, которая первый аргумент пишет, если книжка, а второй -- если листок. 
+\newcounter{IsBook}
+\setcounter{IsBook}{0}
+\newcommand{\Book}{\setcounter{IsBook}{1}}
+\newcommand{\NotBook}{\setcounter{IsBook}{0}}
+\newcommand{\ConditionalWrite}[2]{\ifthenelse{\equal{\theIsBook}{1}}{#1}{#2}}
+
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Ответы и решения для задач %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newcounter{ProblemHiderFlag}
+\setcounter{ProblemHiderFlag}{0}
+
+\newcounter{ProblemHiderFlagOverride}
+\setcounter{ProblemHiderFlagOverride}{0}
+\newcommand{\ShowHiddenPbs}{\setcounter{ProblemHiderFlagOverride}{0}}
+\newcommand{\HideHiddenPbs}{\setcounter{ProblemHiderFlagOverride}{1}}
+
+
+
+
+
+
+\Opensolutionfile{tasks}
+\Opensolutionfile{answers}
+\Opensolutionfile{solutions}
+
+
+
+\def\firstoftwo#1#2{#1}
+\def\secondoftwo#1#2{#2}
+\def\iffileempty#1{%
+	\ifnum0\filesize{#1}>0
+	\expandafter\secondoftwo
+	\else
+	\expandafter\firstoftwo
+	\fi
+}
+
+
+
+% Команды для отключения ответов и/или указаний
+\newcounter{solflag}
+\newcounter{ansflag}
+\newcounter{taskflag}
+\setcounter{solflag}{0}
+\setcounter{ansflag}{0}
+\setcounter{taskflag}{1}
+\newcommand{\TasksOff}{\setcounter{taskflag}{0}}
+\newcommand{\TasksOn}{\setcounter{taskflag}{1}}
+\newcommand{\AnsOff}{\setcounter{ansflag}{0}}
+\newcommand{\SolOff}{\setcounter{solflag}{0}}
+\newcommand{\SolAnsOff}{\SeparateTaskSolAns\setcounter{ansflag}{0}\setcounter{solflag}{0}}
+\newcommand{\AnsOn}{\setcounter{ansflag}{1}}
+\newcommand{\SolOn}{\setcounter{solflag}{1}}
+\newcommand{\SolAnsOn}{\setcounter{ansflag}{1}\setcounter{solflag}{1}}
+
+
+% В конце подключаются файлы ответов и указаний, если они не пустые
+\ifPDFTeX
+%pdfLaTeX не делает ничего :)
+\else
+\AtEndDocument{\setcounter{ProblemCounter}{0}
+\Closesolutionfile{solutions}\Closesolutionfile{answers}\Closesolutionfile{tasks}
+\iffileempty{tasks}{}{
+	\ifnum \thetaskflag=1
+	\clearpage
+    \ifnum \theTextBeforePbsFlag=1%
+    \TextBeforeProblems
+    \fi%
+	\hypertarget{sec:Tasks}{}\section*{Задачи}
+	\Readsolutionfile{tasks}
+	\fi}
+\iffileempty{answers}{}{
+\ifnum\theansflag=1
+\clearpage
+\section*{Ответы}
+\Readsolutionfile{answers}
+\fi}
+\iffileempty{solutions}{}{
+\ifnum\thesolflag=1
+\clearpage
+\section*{Указания и решения}
+\Readsolutionfile{solutions}
+\fi
+}
+}
+\fi
+
+\newcounter{TextBeforePbsFlag}
+\setcounter{TextBeforePbsFlag}{0}
+\newcommand{\TextBeforeProblemsOn}{\setcounter{TextBeforePbsFlag}{1}}
+\newcommand{\TextBeforeProblemsOff}{\setcounter{TextBeforePbsFlag}{0}}
+
+\newcommand{\TextBeforeProblems}{\textbf{Обращаем твое внимание, что использовать в решении приемы будущих недель нет необходимости. Все задачи должны быть решены на основе материалов изученных на текущей и предыдущих неделях.}\par
+}
+
+
+
+\newcommand{\ProblemTitle}{}
+
+% Показывать ли ссылки задача-ответ-решение
+\newcounter{pblinks} 
+\setcounter{pblinks}{0}
+\newcommand{\PbLinksOn}{\setcounter{pblinks}{1}}
+\newcommand{\PbLinksOff}{\setcounter{pblinks}{0}}
+
+\newcounter{pbpoints}
+\setcounter{pbpoints}{1}
+\newcommand{\PbPointsOn}{\setcounter{pbpoints}{1}}
+\newcommand{\PbPointsOff}{\setcounter{pbpoints}{0}}
+
+% Окружения для задач
+\NewDocumentEnvironment{ProblemEnv}{m m m m m}
+{%
+    % Ссылки и ЗАДАЧА
+	\ifnum\thepblinks=1 % Если нужны ссылки на ответы/решения
+	\ifcsname r@ht@pblabel:\arabic{section}.#4.ans\endcsname
+	\renewcommand{\ProblemTitle}{\hyperlink{pblabel:\arabic{section}.#4.ans}{ЗАДАЧА #4}}% answer exists
+	\else
+	\ifcsname r@ht@pblabel:\arabic{section}.#4.sol\endcsname
+	\renewcommand{\ProblemTitle}{\hyperlink{pblabel:\arabic{section}.#4.sol}{ЗАДАЧА #4}}% answer doesnt exist, solution exists
+	\else
+	\renewcommand{\ProblemTitle}{ЗАДАЧА #4}% nothing exists
+	\fi% \hypertarget doesn't exist
+	\fi
+	\else % Если ссылки выключены
+	\renewcommand{\ProblemTitle}{ЗАДАЧА #4}% nothing exists
+	\fi
+    % Баллы
+    \ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}} % Если задача широкая
+	{\ifstrempty{#1}
+	      {\mdfsetup{frametitle={{\bfseries\hspace{\LeftColumnWidth}\white{А}}}}}
+	 	{\ifthenelse{\equal{#1}{hide}}
+	 	{\mdfsetup{frametitle={{\bfseries\hspace{\LeftColumnWidth}\white{А}}}}}
+	 		{\ifnum\thepbpoints=1\mdfsetup{frametitle={{\boldmath \bfseries \hspace{\LeftColumnWidth}#1}}}\fi}}}
+	{\ifstrempty{#1}
+	 	{}
+	 	{\ifthenelse{\equal{#1}{hide}}
+	 		{}
+	 		{\ifnum\thepbpoints=1\mdfsetup{frametitle={{\boldmath \bfseries #1}}}\fi}}} % Если баллы включены
+	% Все остальное оформление
+    \ifstrempty{#2}
+ 	{%
+ 		\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+ 		{\mdfsetup{
+ 				extra={
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox]{};
+ 				},
+ 				singleextra={
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+ 				},
+ 				firstextra={
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+ 				}
+ 				leftmargin=0cm,
+ 				frametitlebelowskip=.5\TheoremBoxHeight,
+ 				innerrightmargin=-\RightMargin,
+ 		}}
+ 		{\mdfsetup{
+ 				extra={
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox]{};
+ 				},
+ 				singleextra={
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+ 				},
+ 				firstextra={
+ 					\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+ 				},
+ 				leftmargin=\LeftMargin,
+ 				frametitlebelowskip=.5\TheoremBoxHeight,
+ 				innerrightmargin=0cm,
+ 		}}
+ 	}
+ 	{%
+		\ifthenelse{\equal{#5}{wide} \and \equal{\value{widecounter}}{0}}
+		{\mdfsetup{
+			extra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox]{};
+			},
+			singleextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {
+					\tikz{
+						\pic{starrectangle};
+						\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+				}};
+			},
+			firstextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(.5*\LeftColumnWidth,-.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)+(\LeftColumnWidth-\StarIndentFromLine,0)$)node[starbox] {
+					\tikz{
+						\pic{starrectangle};
+						\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+				}};
+			}
+			leftmargin=0cm,
+			frametitlebelowskip=.5\TheoremBoxHeight,
+			innerrightmargin=-\RightMargin,
+		}}
+		{\mdfsetup{
+			extra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox,draw=none, line width=0pt] {};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox]{};
+			},
+			singleextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {
+					\tikz{
+						\pic{starrectangle};
+						\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+				}};
+			},
+			firstextra={
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(.5*\LeftColumnWidth,.5*\TheoremBoxHeight + 0\TheoremBoxBorderWidth)$)node[textbox] {\EnvLabel \ProblemTitle};
+				\path let \p1=(P), \p2=(O) in ($(\x2,0)+(0,\y1)-(\StarIndentFromLine,0)$)node[starbox] {
+					\tikz{
+						\pic{starrectangle};
+						\DrawBlueStar{#2}\DrawRedStar{#2}\DrawBlackStar{#2}
+				}};
+			},
+			leftmargin=\LeftMargin,
+			frametitlebelowskip=.5\TheoremBoxHeight,
+			innerrightmargin=0cm,
+		}}
+	}
+	\mdfsetup{
+		innerleftmargin=\WidthToTextFromLine,
+		rightmargin=\RightMargin,
+		skipabove=\SkipBeforeTh,
+		skipbelow=\SkipAfterTh,
+		innertopmargin=4.1pt,
+		innerbottommargin=4pt,
+		frametitleaboveskip=.24\TheoremBoxHeight,
+		frametitlefont=\color{black},
+		frametitlerule=false,
+		backgroundcolor=white,
+		linewidth=\TheoremLineWidth,
+		topline = false,
+		leftline = true,
+		bottomline = false,
+		rightline = false,
+		linecolor=black,
+	}
+	\begin{mdframed}[]\relax
+	}
+	{\end{mdframed}}
+
+
+
+
+\usepackage{environ}
+\NewEnviron{PbHider}{}{}
+
+\newcounter{ProblemCounter}[section]
+\setcounter{ProblemCounter}{0}
+
+
+% Старое окружения типа решения для задач
+\makeatletter
+\newenvironment{pbsolution}[2]{\pushQED{\qed}%
+	\normalfont \relax %\topsep6\p@\@plus6\p@
+	\trivlist
+	%<amsbook|amsproc>  \itemindent\normalparindent
+	\hypertarget{pblabel:\arabic{section}.#2.sol}{\item[\hskip\labelsep
+	%<amsbook|amsproc>        \scshape
+	%<amsart|amsthm>        \itshape
+	\bfseries \hyperlink{pblabel:\arabic{section}.#2}{#2.}]}\ignorespaces
+}{%
+	\popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+% Старое окружения типа указания для задач
+\makeatletter
+\newenvironment{pbhints}[2]{\pushQED{\qed}%
+	\normalfont \relax %\topsep6\p@\@plus6\p@
+	\trivlist
+	%<amsbook|amsproc>  \itemindent\normalparindent
+	\hypertarget{pblabel:\arabic{section}.#2.sol}{\item[\hskip\labelsep % ссылка та же, потому что у одной задачи не может быть и указание, и решение
+	%<amsbook|amsproc>        \scshape
+	%<amsart|amsthm>        \itshape
+	\bfseries \hyperlink{pblabel:\arabic{section}.#2}{#2.}]}\ignorespaces
+}{%
+	\popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+% Старое окружение типа ответ для задач
+\makeatletter
+\newenvironment{pbanswer}[2]{\pushQED{\qed}%
+	\normalfont \relax %\topsep6\p@\@plus6\p@
+	\trivlist
+	%<amsbook|amsproc>  \itemindent\normalparindent
+	\hypertarget{pblabel:\arabic{section}.#2.ans}{\item[\hskip\labelsep
+	%<amsbook|amsproc>        \scshape
+	%<amsart|amsthm>        \itshape
+	\bfseries  \ifcsname r@ht@pblabel:\arabic{section}.#2.sol\endcsname
+	\hyperlink{pblabel:\arabic{section}.#2.sol}{#2.}% solution exists
+	\else
+	\hyperlink{pblabel:\arabic{section}.#2}{#2.}% solution doesn't exist
+	\fi]}\ignorespaces
+}{%
+	\endtrivlist\@endpefalse
+}
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Окружение для важного 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NewDocumentCommand{\drawEnvPin}{m m}
+{
+\begin{tikzpicture}[yscale=-{#1},xscale={#1}]
+	\useasboundingbox (0,0) rectangle (0.32,0.5);
+	\path[fill={#2},even odd rule] (0.01323, 0.02646).. controls (0.01323, 
+	0.01915) and (0.01915, 0.01323) .. (0.02646, 0.01323) -- (0.29104, 0.01323).. 
+	controls (0.29835, 0.01323) and (0.30427, 0.01915) .. (0.30427, 0.02646).. 
+	controls (0.30427, 0.03376) and (0.29835, 0.03969) .. (0.29104, 0.03969) -- 
+	(0.26233, 0.03969) -- (0.30412, 0.31552).. controls (0.3047, 0.31933) and 
+	(0.30359, 0.3232) .. (0.30107, 0.32613).. controls (0.29856, 0.32905) and 
+	(0.2949, 0.33073) .. (0.29104, 0.33073) -- (0.17198, 0.33073) -- (0.17198, 
+	0.47625).. controls (0.17198, 0.48356) and (0.16606, 0.48948) .. (0.15875, 
+	0.48948).. controls (0.15144, 0.48948) and (0.14552, 0.48356) .. (0.14552, 
+	0.47625) -- (0.14552, 0.33073) -- (0.02646, 0.33073).. controls (0.0226, 
+	0.33073) and (0.01894, 0.32905) .. (0.01643, 0.32613).. controls (0.01391, 
+	0.3232) and (0.0128, 0.31933) .. (0.01338, 0.31552) -- (0.05517, 0.03969) -- 
+	(0.02646, 0.03969).. controls (0.01915, 0.03969) and (0.01323, 0.03376) .. 
+	(0.01323, 0.02646) -- cycle(0.08193, 0.03969) -- (0.04184, 0.30427) -- 
+	(0.27566, 0.30427) -- (0.23557, 0.03969) -- cycle;
+\end{tikzpicture}
+}
+
+
+\NewDocumentCommand{\drawEnvStar}{m m}
+{
+\begin{tikzpicture}[yscale=-{#1},xscale={#1}]
+	\useasboundingbox (0,0) rectangle (0.62,0.6);
+	\path[fill={#2},even odd rule] (0.33073, 0.05292).. controls (0.33646, 
+	0.05292) and (0.34154, 0.0566) .. (0.34331, 0.06205) -- (0.4028, 0.24493) -- 
+	(0.59531, 0.24493).. controls (0.60105, 0.24493) and (0.60613, 0.24863) .. 
+	(0.6079, 0.25408).. controls (0.60967, 0.25953) and (0.60772, 0.2655) .. 
+	(0.60308, 0.26887) -- (0.44735, 0.38189) -- (0.50683, 0.56476).. controls 
+	(0.50861, 0.57021) and (0.50667, 0.57618) .. (0.50203, 0.57955).. controls 
+	(0.4974, 0.58292) and (0.49112, 0.58293) .. (0.48648, 0.57956) -- (0.33073, 
+	0.46653) -- (0.17498, 0.57956).. controls (0.17034, 0.58293) and (0.16406, 
+	0.58292) .. (0.15943, 0.57955).. controls (0.15479, 0.57618) and (0.15286, 
+	0.57021) .. (0.15463, 0.56476) -- (0.21411, 0.38189) -- (0.05838, 0.26887).. 
+	controls (0.05374, 0.2655) and (0.05179, 0.25953) .. (0.05356, 0.25408).. 
+	controls (0.05533, 0.24863) and (0.06041, 0.24493) .. (0.06615, 0.24493) -- 
+	(0.25866, 0.24493) -- (0.31815, 0.06205).. controls (0.31992, 0.0566) and 
+	(0.325, 0.05292) .. (0.33073, 0.05292) -- cycle(0.33073, 0.10891) -- (0.28085,
+	0.26226).. controls (0.27908, 0.2677) and (0.274, 0.27139) .. (0.26827, 
+	0.27139) -- (0.1069, 0.27139) -- (0.23744, 0.36613).. controls (0.24208, 
+	0.3695) and (0.24402, 0.37548) .. (0.24225, 0.38093) -- (0.19238, 0.53424) -- 
+	(0.32296, 0.43947).. controls (0.32759, 0.43611) and (0.33387, 0.43611) .. 
+	(0.3385, 0.43947) -- (0.46908, 0.53424) -- (0.41921, 0.38093).. controls 
+	(0.41744, 0.37548) and (0.41938, 0.3695) .. (0.42402, 0.36613) -- (0.55456, 
+	0.27139) -- (0.39319, 0.27139).. controls (0.38746, 0.27139) and (0.38238, 
+	0.2677) .. (0.38061, 0.26226) -- (0.33073, 0.10891) -- cycle;
+\end{tikzpicture}
+}
+
+
+\NewDocumentCommand{\drawEnvHat}{m m}
+{
+\begin{tikzpicture}[yscale=-{#1},xscale={#1}]
+	\useasboundingbox (0,0) rectangle (0.61,0.45);
+	\path[fill={#2},even odd rule] (0.29906, 0.0143).. controls (0.30239, 
+	0.01287) and (0.30615, 0.01287) .. (0.30948, 0.0143) -- (0.5873, 0.13336).. 
+	controls (0.59216, 0.13545) and (0.59531, 0.14023) .. (0.59531, 0.14552).. 
+	controls (0.59531, 0.15081) and (0.59216, 0.1556) .. (0.5873, 0.15768) -- 
+	(0.30948, 0.27674).. controls (0.30615, 0.27817) and (0.30239, 0.27817) .. 
+	(0.29906, 0.27674) -- (0.02125, 0.15768).. controls (0.01638, 0.1556) and 
+	(0.01323, 0.15081) .. (0.01323, 0.14552).. controls (0.01323, 0.14023) and 
+	(0.01638, 0.13545) .. (0.02125, 0.13336) -- (0.29906, 0.0143) -- 
+	cycle(0.06004, 0.14552) -- (0.30427, 0.25019) -- (0.5485, 0.14552) -- 
+	(0.30427, 0.04085) -- (0.06004, 0.14552) -- cycle;
+	
+	
+	
+	\path[fill={#2},even odd rule] (0.02646, 0.13229).. controls (0.03376, 
+	0.13229) and (0.03969, 0.13821) .. (0.03969, 0.14552) -- (0.03969, 0.29038).. 
+	controls (0.03969, 0.29769) and (0.03376, 0.30361) .. (0.02646, 0.30361).. 
+	controls (0.01915, 0.30361) and (0.01323, 0.29769) .. (0.01323, 0.29038) -- 
+	(0.01323, 0.14552).. controls (0.01323, 0.13821) and (0.01915, 0.13229) .. 
+	(0.02646, 0.13229) -- cycle;
+	
+	
+	
+	\path[fill={#2},even odd rule] (0.13725, 0.17974).. controls (0.14456, 
+	0.17974) and (0.15048, 0.18566) .. (0.15048, 0.19297) -- (0.15048, 0.35308).. 
+	controls (0.16388, 0.36915) and (0.18488, 0.38211) .. (0.21103, 0.3912).. 
+	controls (0.23882, 0.40086) and (0.27142, 0.4058) .. (0.30428, 0.4058).. 
+	controls (0.33714, 0.4058) and (0.36973, 0.40086) .. (0.3975, 0.3912).. 
+	controls (0.42363, 0.38211) and (0.4446, 0.36916) .. (0.45797, 0.35309) -- 
+	(0.45797, 0.19297).. controls (0.45797, 0.18566) and (0.4639, 0.17974) .. 
+	(0.4712, 0.17974).. controls (0.47851, 0.17974) and (0.48443, 0.18566) .. 
+	(0.48443, 0.19297) -- (0.48443, 0.35767).. controls (0.48443, 0.36053) and 
+	(0.48351, 0.36331) .. (0.4818, 0.3656).. controls (0.46439, 0.38889) and 
+	(0.43705, 0.40545) .. (0.40619, 0.41619).. controls (0.37519, 0.42698) and 
+	(0.3396, 0.43226) .. (0.30428, 0.43226).. controls (0.26895, 0.43226) and 
+	(0.23335, 0.42698) .. (0.20234, 0.41619).. controls (0.17146, 0.40545) and 
+	(0.1441, 0.38889) .. (0.12666, 0.36561).. controls (0.12495, 0.36332) and 
+	(0.12402, 0.36053) .. (0.12402, 0.35767) -- (0.12402, 0.19297).. controls 
+	(0.12402, 0.18566) and (0.12995, 0.17974) .. (0.13725, 0.17974) -- cycle;	
+\end{tikzpicture}
+}
+
+\NewDocumentCommand{\drawEnvBulb}{m m}
+{
+\begin{tikzpicture}[yscale=-{#1},xscale={#1}]
+	\useasboundingbox (0,0) rectangle (0.56,0.58);
+	\path[fill={#2},even odd rule] (0.21167, 0.50271).. controls (0.21167, 
+	0.4954) and (0.21759, 0.48948) .. (0.2249, 0.48948) -- (0.33073, 0.48948).. 
+	controls (0.33803, 0.48948) and (0.34396, 0.4954) .. (0.34396, 0.50271).. 
+	controls (0.34396, 0.51001) and (0.33803, 0.51594) .. (0.33073, 0.51594) -- 
+	(0.2249, 0.51594).. controls (0.21759, 0.51594) and (0.21167, 0.51001) .. 
+	(0.21167, 0.50271) -- cycle;
+	
+	
+	
+	\path[fill={#2},even odd rule] (0.23813, 0.55563).. controls (0.23813, 
+	0.54832) and (0.24405, 0.5424) .. (0.25135, 0.5424) -- (0.30427, 0.5424).. 
+	controls (0.31158, 0.5424) and (0.3175, 0.54832) .. (0.3175, 0.55563).. 
+	controls (0.3175, 0.56293) and (0.31158, 0.56885) .. (0.30427, 0.56885) -- 
+	(0.25135, 0.56885).. controls (0.24405, 0.56885) and (0.23813, 0.56293) .. 
+	(0.23813, 0.55563) -- cycle;
+	
+	
+	
+	\path[fill={#2},even odd rule] (0.27781, 0.14552).. controls (0.34416, 
+	0.14552) and (0.39688, 0.19668) .. (0.39688, 0.2585).. controls (0.39688, 
+	0.27003) and (0.39351, 0.2817) .. (0.3877, 0.29464).. controls (0.38308, 
+	0.30493) and (0.37729, 0.31527) .. (0.37091, 0.32668).. controls (0.36913, 
+	0.32985) and (0.36731, 0.33311) .. (0.36545, 0.33647).. controls (0.35033, 
+	0.36384) and (0.33418, 0.39604) .. (0.33121, 0.43656) -- (0.22441, 0.43656).. 
+	controls (0.22142, 0.39628) and (0.20517, 0.36588) .. (0.19007, 0.33953).. 
+	controls (0.18903, 0.33771) and (0.188, 0.33592) .. (0.18698, 0.33416).. 
+	controls (0.17126, 0.30683) and (0.15875, 0.28509) .. (0.15875, 0.2585).. 
+	controls (0.15875, 0.20052) and (0.20588, 0.14552) .. (0.27781, 0.14552) -- 
+	cycle(0.42333, 0.2585).. controls (0.42333, 0.18091) and (0.35759, 0.11906) ..
+	(0.27781, 0.11906).. controls (0.19099, 0.11906) and (0.13229, 0.18618) .. 
+	(0.13229, 0.2585).. controls (0.13229, 0.29248) and (0.14835, 0.32024) .. 
+	(0.16334, 0.34615).. controls (0.16461, 0.34834) and (0.16587, 0.35052) .. 
+	(0.16712, 0.35269).. controls (0.18348, 0.38123) and (0.19844, 0.41018) .. 
+	(0.19844, 0.44979).. controls (0.19844, 0.4571) and (0.20436, 0.46302) .. 
+	(0.21167, 0.46302) -- (0.34396, 0.46302).. controls (0.35126, 0.46302) and 
+	(0.35719, 0.4571) .. (0.35719, 0.44979).. controls (0.35719, 0.41005) and 
+	(0.37226, 0.37886) .. (0.38861, 0.34927).. controls (0.39027, 0.34625) and 
+	(0.39197, 0.34323) .. (0.39367, 0.3402).. controls (0.40014, 0.32863) and 
+	(0.40669, 0.31694) .. (0.41184, 0.30547).. controls (0.41843, 0.29078) and 
+	(0.42333, 0.27523) .. (0.42333, 0.2585) -- cycle;
+	
+	\path[fill={#2},even odd rule] (0.27781, 0.01323).. controls (0.28512, 
+	0.01323) and (0.29104, 0.01915) .. (0.29104, 0.02646) -- (0.29104, 0.07938).. 
+	controls (0.29104, 0.08668) and (0.28512, 0.0926) .. (0.27781, 0.0926).. 
+	controls (0.27051, 0.0926) and (0.26458, 0.08668) .. (0.26458, 0.07938) -- 
+	(0.26458, 0.02646).. controls (0.26458, 0.01915) and (0.27051, 0.01323) .. 
+	(0.27781, 0.01323) -- cycle;
+	
+	\path[fill={#2},even odd rule] (0.5424, 0.27781).. controls (0.5424, 
+	0.28512) and (0.53647, 0.29104) .. (0.52917, 0.29104) -- (0.47625, 0.29104).. 
+	controls (0.46894, 0.29104) and (0.46302, 0.28512) .. (0.46302, 0.27781).. 
+	controls (0.46302, 0.27051) and (0.46894, 0.26458) .. (0.47625, 0.26458) -- 
+	(0.52917, 0.26458).. controls (0.53647, 0.26458) and (0.5424, 0.27051) .. 
+	(0.5424, 0.27781) -- cycle;
+	
+	\path[fill={#2},even odd rule] (0.0926, 0.27781).. controls (0.0926, 
+	0.28512) and (0.08668, 0.29104) .. (0.07938, 0.29104) -- (0.02646, 0.29104).. 
+	controls (0.01915, 0.29104) and (0.01323, 0.28512) .. (0.01323, 0.27781).. 
+	controls (0.01323, 0.27051) and (0.01915, 0.26458) .. (0.02646, 0.26458) -- 
+	(0.07938, 0.26458).. controls (0.08668, 0.26458) and (0.0926, 0.27051) .. 
+	(0.0926, 0.27781) -- cycle;
+		
+	\path[fill={#2},even odd rule] (0.14552, 0.04868).. controls (0.15185, 
+	0.04502) and (0.15994, 0.04719) .. (0.16359, 0.05352) -- (0.19005, 0.09935).. 
+	controls (0.19371, 0.10567) and (0.19154, 0.11377) .. (0.18521, 0.11742).. 
+	controls (0.17888, 0.12107) and (0.17079, 0.1189) .. (0.16714, 0.11258) -- 
+	(0.14068, 0.06675).. controls (0.13703, 0.06042) and (0.1392, 0.05233) .. 
+	(0.14552, 0.04868) -- cycle;
+		
+	\path[fill={#2},even odd rule] (0.50698, 0.14552).. controls (0.51063, 
+	0.15185) and (0.50846, 0.15994) .. (0.50213, 0.16359) -- (0.45631, 0.19005).. 
+	controls (0.44998, 0.19371) and (0.44189, 0.19154) .. (0.43823, 0.18521).. 
+	controls (0.43458, 0.17888) and (0.43675, 0.17079) .. (0.44308, 0.16714) -- 
+	(0.4889, 0.14068).. controls (0.49523, 0.13703) and (0.50332, 0.1392) .. 
+	(0.50698, 0.14552) -- cycle;
+
+	
+	\path[fill={#2},even odd rule] (0.11744, 0.37042).. controls (0.12109, 
+	0.37675) and (0.11892, 0.38484) .. (0.1126, 0.38849) -- (0.06677, 0.41495).. 
+	controls (0.06044, 0.4186) and (0.05235, 0.41644) .. (0.0487, 0.41011).. 
+	controls (0.04504, 0.40378) and (0.04721, 0.39569) .. (0.05354, 0.39204) -- 
+	(0.09937, 0.36558).. controls (0.10569, 0.36192) and (0.11378, 0.36409) .. 
+	(0.11744, 0.37042) -- cycle;
+		
+	\path[fill={#2},even odd rule] (0.0487, 0.14552).. controls (0.05235, 
+	0.1392) and (0.06044, 0.13703) .. (0.06677, 0.14068) -- (0.1126, 0.16714).. 
+	controls (0.11892, 0.17079) and (0.12109, 0.17888) .. (0.11744, 0.18521).. 
+	controls (0.11378, 0.19154) and (0.10569, 0.19371) .. (0.09937, 0.19005) -- 
+	(0.05354, 0.16359).. controls (0.04721, 0.15994) and (0.04504, 0.15185) .. 
+	(0.0487, 0.14552) -- cycle;
+	
+	\path[fill={#2},even odd rule] (0.43823, 0.37042).. controls (0.44189, 
+	0.36409) and (0.44998, 0.36192) .. (0.45631, 0.36558) -- (0.50213, 0.39204).. 
+	controls (0.50846, 0.39569) and (0.51063, 0.40378) .. (0.50698, 0.41011).. 
+	controls (0.50332, 0.41643) and (0.49523, 0.4186) .. (0.48891, 0.41495) -- 
+	(0.44308, 0.38849).. controls (0.43675, 0.38484) and (0.43458, 0.37675) .. 
+	(0.43823, 0.37042) -- cycle;
+		
+	\path[fill={#2},even odd rule] (0.41011, 0.04868).. controls (0.41644, 
+	0.05233) and (0.4186, 0.06042) .. (0.41495, 0.06675) -- (0.38849, 0.11258).. 
+	controls (0.38484, 0.1189) and (0.37675, 0.12107) .. (0.37042, 0.11742).. 
+	controls (0.36409, 0.11377) and (0.36192, 0.10567) .. (0.36558, 0.09935) -- 
+	(0.39204, 0.05352).. controls (0.39569, 0.04719) and (0.40378, 0.04502) .. 
+	(0.41011, 0.04868) -- cycle;	
+\end{tikzpicture}	
+}
+
+\makeatletter
+\define@key{ICbox@keys}{framed}{\def\ICbox@framed{#1}}%
+\define@key{ICbox@keys}{img}{\def\ICbox@img{#1}}%
+\define@key{ICbox@keys}{color}{\def\ICbox@color{#1}}%
+\define@key{ICbox@keys}{align}{\def\ICbox@align{#1}}%
+
+\newenvironment{Ibox}[1][]{%
+	\setkeys{ICbox@keys}{framed=yes,img=Pin,color=colora,align=center,#1}
+	\ifthenelse{\equal{\ICbox@framed}{yes}}%
+	{\begin{tcolorbox}[colback=\ICbox@color!0, colframe=\ICbox@color!100,sidebyside=true,lefthand width=1.0cm,lower separated=false, sidebyside align=\ICbox@align, parbox=false, boxsep=3mm, left=0mm, top=0mm, bottom=0mm, halign upper=center]}%
+	{\begin{tcolorbox}[colback=\ICbox@color!10,colframe=\ICbox@color!10,sidebyside=true,lefthand width=1.0cm,lower separated=false, sidebyside align=\ICbox@align,parbox=false, boxsep=3mm, left=0mm, top=0mm, bottom=0.2mm, halign upper=center]}%
+	\centering
+	\ifthenelse{\equal{\ICbox@img}{Pin}}{\drawEnvPin{1.7}{\ICbox@color}}{}
+	\ifthenelse{\equal{\ICbox@img}{Star}}{\drawEnvStar{1.5}{\ICbox@color}}{}
+	\ifthenelse{\equal{\ICbox@img}{Hat}}{\drawEnvHat{1.5}{\ICbox@color}}{}
+	\ifthenelse{\equal{\ICbox@img}{Bulb}}{\drawEnvBulb{1.45}{\ICbox@color}}{}	
+	\tcblower
+	}{\end{tcolorbox}}
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Окружение для второстепенной информации
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newenvironment{Secondary}{\fontsize{8}{10}\selectfont \color{tdarkgrey}}{}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%         Команды для контрольных         %  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newcounter{ForAsistantsHiderFlag}
+\setcounter{ForAsistantsHiderFlag}{0}
+
+\newcommand{\forStudents}{\setcounter{ForAsistantsHiderFlag}{1}}
+\newcommand{\notforStudents}{\setcounter{ForAsistantsHiderFlag}{1}}
+
+\NewDocumentCommand{\forAssistants}{m}
+{\ifthenelse{\equal{\theForAsistantsHiderFlag}{1}}{}{\colorc{#1}}}
+
+
+
+
+
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+
+% листы с несколькими колонками
+\setlist[itemize]{
+	label =$\vcenter{\hbox{\scalebox{.6}{$\bullet$}}}$,
+	labelwidth=7pt,
+	labelsep=4pt,
+	itemindent=0pt,
+	leftmargin=18pt,
+	itemsep=-7pt,
+	topsep=-.5\parskip,
+	%itemsep=\baselineskip-parsep,
+	align=left
+}
+
+\setlist[enumerate]{
+	labelwidth=14pt,
+	labelsep=4pt,
+	itemsep=-7pt,
+	label=\arabic*.,
+	itemindent=0pt,
+	leftmargin=18pt,
+	topsep=-.5\parskip,
+	%itemsep=\baselineskip-parsep,
+	align=left
+}
+
+\newlist{enum2}{enumerate}{1}
+\setlist[enum2]{
+	labelwidth=14pt,
+	labelsep=4pt,
+	itemindent=0pt,
+	leftmargin=18pt,
+	label=\arabic*.,
+	%topsep=-.5\parskip,
+	before=\ifhmode\vspace{-.5cm}\fi\begin{multicols}{2},
+		after=\end{multicols},%\vspace{-10pt},
+	align=left
+}
+\newlist{enum3}{enumerate}{1}
+\setlist[enum3]{
+	labelwidth=14pt,
+	labelsep=4pt,
+	itemindent=0pt,
+	leftmargin=18pt,
+	label=\arabic*.,
+	before=\ifhmode\vspace{-.5cm}\fi\begin{multicols}{3},
+		after=\end{multicols}\vspace{-5pt},
+	align=left
+}
+\newlist{enum4}{enumerate}{1}
+\setlist[enum4]{
+	labelwidth=14pt,
+	labelsep=4pt,
+	itemindent=0pt,
+	leftmargin=18pt,
+	label=\arabic*.,
+	before=\ifhmode\vspace{-.5cm}\fi\begin{multicols}{4},
+		after=\end{multicols}\vspace{-5pt},
+	align=left
+}
+\newlist{enum5}{enumerate}{1}
+\setlist[enum5]{
+	labelwidth=14pt,
+	labelsep=4pt,
+	itemindent=0pt,
+	leftmargin=18pt,
+	label=\arabic*.,
+	before=\ifhmode\vspace{-.5cm}\fi\begin{multicols}{5},
+		after=\end{multicols}\vspace{-5pt},
+	align=left
+}
+
+
+
+\usepackage{tasks}
+
+\NewTasksEnvironment[
+	label-width=14pt,
+	label-offset=2pt,
+	item-indent=16pt,
+	label=\arabic*.,
+]{enumh2}[\item](2)
+\NewTasksEnvironment[
+	label-width=14pt,
+	label-offset=2pt,
+	item-indent=16pt,
+	label=\arabic*.,
+]{enumh3}[\item](3)
+\NewTasksEnvironment[
+	label-width=14pt,
+	label-offset=2pt,
+	item-indent=16pt,
+	label=\arabic*.,
+]{enumh4}[\item](4)
+\NewTasksEnvironment[
+	label-width=14pt,
+	label-offset=2pt,
+	item-indent=16pt,
+	label=\arabic*.,
+]{enumh5}[\item](5)
+
+
+
+\newcommand*{\hm}[1]{#1\nobreak\discretionary{}%
+	{\hbox{$\mathsurround=0pt #1$}}{}}  % для переноса знаков на другую строку в тексте
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Настройки отображения кода 
+\usepackage{listings} % для оформления кода
+\lstset{extendedchars=\true} % Русские буквы
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegrey}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{codeblue}{rgb}{0,0,1}
+\definecolor{codeorange}{RGB}{255,128,0}
+\definecolor{codebg}{RGB}{249,249,249}
+
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{codebg},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{codeblue},
+	numberstyle=\tiny\color{codegrey},
+	stringstyle=\color{codeorange},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,         
+	breaklines=true,                 
+	captionpos=b,                    
+	keepspaces=true,                 
+	numbers=left,                    
+	numbersep=5pt,                  
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                  
+	tabsize=4,
+	texcl=true,
+}
+
+\lstset{style=mystyle}
+
+
+
+
+
+
+
+
+
+
+
+
+% Пакеты для Джеффри:
+\usepackage{array}
+\usepackage{longtable}
+% Команда для волны в формулах (Джеффри)
+\usepackage{niceframe}
+
+\font\sixly=lasy6 at 12pt
+\def\vwave{\rotatebox{90}{\sixly\char58}}
+\newlength\wavelength
+\newcommand\wavebreak[1]{\settowidth{\wavelength}{\vwave\ $#1$\ \vwave}%
+	\text{\parbox{\wavelength}{%
+			\generalframe{\ }{\ }{\ }%
+			{\vwave}                  {\vwave}%
+			{\ }{\ }{\ }%
+			{$#1$}}}}
+
+
+
+
+
+
+
+
+
+% Гамма функция
+\makeatletter
+\pgfmath@def{lngamma}{A}{0.159154943092}% 1/(2*pi)
+\pgfmath@def{lngamma}{B}{0.0833333333333}% 1/12
+\pgfmath@def{lngamma}{C}{0.00277777777778}% 1/360
+\pgfmath@def{lngamma}{D}{0.000793650793651}% 1/1260
+\pgfmathdeclarefunction{lngamma}{1}{%
+  \pgfmathmultiply{#1}{#1}%
+  \let\pgfmath@lngamma@tmp\pgfmathresult
+  % tmp = x^2
+  \pgfmathdivide\pgfmath@lngamma@D\pgfmath@lngamma@tmp
+  % result = 1/(1260 x^2)
+  \pgfmathsubtract\pgfmathresult\pgfmath@lngamma@C
+  % result = -1/360 + 1/(1260 x^2)
+  \pgfmathdivide\pgfmathresult\pgfmath@lngamma@tmp
+  % result = -1/(360 x^2) + 1/(1260 x^4)
+  \pgfmathadd\pgfmathresult\pgfmath@lngamma@B
+  % result = 1/12 - 1/(360 x^2) + 1/(1260 x^4)
+  \pgfmathdivide\pgfmathresult{#1}%
+  \let\pgfmath@lngamma@sum\pgfmathresult
+  % sum = 1/(12 x) - 1/(360 x^3) + 1/(1260 x^5)
+  \pgfmathmultiply{#1}\pgfmath@lngamma@A
+  % result = x/(2 pi)
+  \pgfmathln\pgfmathresult
+  % result = ln(x/(2 pi))
+  \pgfmathmultiply\pgfmathresult{.5}%
+  % result = (1/2) ln(x/(2 pi))
+  \pgfmathadd\pgfmathresult{#1}%
+  \let\pgfmath@lngamma@tmp\pgfmathresult
+  % tmp = x + (1/2) ln(x/(2 pi))
+  \pgfmathln{#1}%
+  % result = ln(x)
+  \pgfmathmultiply\pgfmathresult{#1}%
+  % result = x ln(x)
+  \pgfmathsubtract\pgfmathresult\pgfmath@lngamma@tmp
+  % result = x ln(x) - x - (1/2) ln(x/(2 pi))
+  \pgfmathadd\pgfmathresult\pgfmath@lngamma@sum
+  % result = x ln(x) - x - (1/2) ln(x/(2 pi))
+  %          + 1/(12 x) - 1/(360 x^3) + 1/(1260 x^5)
+}
+\makeatother
+
+\pgfmathdeclarefunction{facreal}{1}{%
+  \pgfmathadd{#1}{1}%
+  \pgfmathlngamma\pgfmathresult
+  \pgfmathexp\pgfmathresult
+}
+
+
+\let\oldleadsto\leadsto
+\renewcommand{\leadsto}{\quad}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%----------------------%
+%-Шаблоны для картинок-% 
+%----------------------%
+
+
+\makeatletter
+\newcommand\ndots[1][3]{%
+	\@tempdima=\dimexpr#1ex+1ex\relax%
+	\hbox to \@tempdima{\dotfill}%
+}
+\makeatletter%
+
+
+% Провести пунктир на ось x вертикально вниз от точки. Используется внутри axis
+% Аргументы:
+% 1. (optional) цвет пунктира
+% 2. x координата точки
+% 3. y координата точки
+\newcommand{\project}[3][black]{
+	\draw[,dashed, color=#1] (axis cs: #2,0) -- (axis cs: #2,#3);
+}
+
+
+% Провести пунктир на ось y горизонтально влево от точки. Используется внутри axis
+% Аргументы:
+% 1. (optional) цвет пунктира
+% 2. x координата точки
+% 3. y координата точки
+\newcommand{\projecty}[3][black]{
+	\draw[,dashed, color=#1] (axis cs: 0,#3) -- (axis cs: #2,#3);
+}
+
+
+
+% Уголок из трех клеток
+% Аргументы:
+% 1. (optional) Цвет
+% 2. Координата вершины уголка 
+% 3. Угол между первой (по часовой стрелке) стороной и горизонталью 
+\newcommand{\corner}[4][myblue!15]{
+	\begin{scope}[shift={#2},rotate=#3]
+	\filldraw [fill=#1, very thick] (0,0)--(2,0)--(2,-1)--(1,-1)--(1,-2)--(0,-2)--cycle;
+	%\draw[dashed, thick] (1,0)--(1,-1)--(0,-1); 
+	\end{scope}
+}
+
+
+
+
+
+% Сделать арку над интервалом на оси x (используется внутри axis)
+% Аргументы:
+% 1. (optional) Высота арки
+% 2. Координата начала 
+% 3. Координата конца
+% 4. Цвет
+% 5. Надпись
+\renewcommand{\arc}[5][0.3]{
+	\draw [fill=#4, color=#4, thick] (axis cs: #2,0) circle (2pt);
+	\draw [fill=#4, color=#4, thick] (axis cs: #3,0) circle (2pt);
+	\ifthenelse{#2<#3}{
+	\draw (axis cs: {(#3+#2)/2}, {#1*1.4}) node {\textcolor{#4}{#5}};
+	\draw [color=#4, thick, arrows={-{Latex[length=3mm, width=2mm]}}] (axis cs: #2,0)  arc
+	({90+asin((#3-#2)/(2*(((#3-#2)^2/4+#1^2)/(2*#1)))) }:
+	{asin(((((#3-#2)^2/4+#1^2)/(2*#1))-#1)/(((#3-#2)^2/4+#1^2)/(2*#1)))}:
+	{transformdirectionx((((#3-#2)^2/4+#1^2)/(2*#1)))}) ; % transformdirectionx нужен, чтобы расстояние было как на оси   
+	}{
+	\draw (axis cs: {(#2+#3)/2}, {-#1*1.5}) node {\textcolor{#4}{#5}};
+	\draw [color=#4, thick, arrows={-{Latex[length=3mm, width=2mm]}}] (axis cs: #2,0)  arc
+	({-asin(((((#3-#2)^2/4+#1^2)/(2*#1))-#1)/(((#3-#2)^2/4+#1^2)/(2*#1)))}:
+	-{90+asin((#3-#2)/(2*(((#3-#2)^2/4+#1^2)/(2*#1))))}:
+	{transformdirectionx((((#3-#2)^2/4+#1^2)/(2*#1)))});
+	}
+}
+
+
+
+
+
+
+
+% Сделать арку над интервалом на оси x (используется внутри axis)
+% Аргументы:
+% 1. (optional) Высота арки
+% 2. Координата начала 
+% 3. Координата конца
+% 4. Цвет
+% 5. Надпись
+% 6. Высота штриха
+\NewDocumentCommand{\arcnew}{O{0.3} m m m m O{0.05}}{
+	\draw [fill=#4, color=#4, thick] (axis cs: #2,#6) -- (axis cs: #2,-#6);
+	\draw [fill=#4, color=#4, thick] (axis cs: #3,#6) -- (axis cs: #3,-#6);
+		\draw (axis cs: {(#3+#2)/2}, {#1*1.4}) node {\textcolor{#4}{#5}};
+		\draw [color=#4, thick] (axis cs: #2,0)  arc
+		({90+asin((#3-#2)/(2*(((#3-#2)^2/4+#1^2)/(2*#1)))) }:
+		{asin(((((#3-#2)^2/4+#1^2)/(2*#1))-#1)/(((#3-#2)^2/4+#1^2)/(2*#1)))}:
+		{transformdirectionx((((#3-#2)^2/4+#1^2)/(2*#1)))}) ; % transformdirectionx нужен, чтобы расстояние было как на оси   
+
+}
+
+
+
+
+
+
+% Яблоко
+% 1. (optional) Размер
+% 2. x кооордината 
+% 3. y координата
+\newcommand{\apple}[3][1]{
+\begin{scope}[scale=#1,shift={(#2,#3)}]
+		\fill [MaterialBrown] (-1/8,0) 
+		arc (180:120:1 and 3/2) coordinate [pos=3/5] (@)-- ++(1/6,-1/7) 
+		arc (120:180:5/4 and 3/2) -- cycle;
+		\fill [MaterialLightGreen500] (0,-9/10) 
+		.. controls ++(180:1/8) and ++(  0:1/4) .. (-1/3,  -1)
+		.. controls ++(180:1/3) and ++(270:1/2) .. (  -1,   0)
+		.. controls ++( 90:1/3) and ++(180:1/3) .. (-1/2, 3/4)
+		.. controls ++(  0:1/8) and ++(135:1/8) .. (   0, 4/7)
+		.. controls ++( 45:1/8) and ++(180:1/8) .. ( 1/2, 3/4)
+		.. controls ++(  0:1/3) and ++( 90:1/3) .. (   1,   0)
+		.. controls ++(270:1/2) and ++(  0:1/3) .. ( 1/3,  -1)
+		.. controls ++(180:1/4) and ++(  0:1/8) .. cycle;
+		\fill [MaterialLightGreen600] (0, 4/7)
+		.. controls ++( 45:1/8) and ++(180:1/8) .. ( 1/2, 3/4)
+		.. controls ++(  0:1/3) and ++( 90:1/3) .. (   1,   0)
+		.. controls ++(270:1/2) and ++(  0:1/3) .. ( 1/3,  -1)
+		.. controls ++(180:1/4) and ++(  0:1/8) .. (   0,-9/10);
+		\fill [MaterialGreen500, shift={(@)}, rotate=-30] 
+		(0,0) arc (45:135:3/4 and 3/5) arc (225:315:3/4 and 3/5);
+		\fill [MaterialGreen700, shift={(@)}, rotate=-30] 
+		(0,0) arc (315:225:3/4 and 3/5) -- cycle;
+\end{scope}
+}
+
+% Отрезок, интервал, полуинтервал с отмеченными концами(используется внутри axis)
+% Аргументы: 
+% 1. Координата левого конца отрезка (в формате x,y)
+% 2. Координата правого конца отрезка
+% 3. 1 -- левый конец включен, 0 -- левый конец не отмечать, -1 -- левый конец выколот
+% 4. 1 -- правый конец включен, 0 -- правый конец не отмечать, -1 -- правый конец выколот 
+% 5. (optional) Цвет (default: black) 
+\NewDocumentCommand{\segment}{m m m m O{black} }{
+	\draw[thick, color=#5] (axis cs: #1) -- (axis cs: #2);
+	\ifthenelse{#3=1}{
+		\draw[fill=#5,color=#5] (axis cs: #1) circle (1.5pt);
+	}
+	{
+		\ifthenelse{#3=-1}{
+			\draw[color=#5,fill=white] (axis cs: #1) circle (1.5pt);
+		}{}
+	}
+	\ifthenelse{#4=1}{
+		\draw[fill=#5,color=#5] (axis cs: #2) circle (1.5pt);
+	}
+	{
+		\ifthenelse{#4=-1}{
+			\draw[color=#5,fill=white] (axis cs: #2) circle (1.5pt);
+		}{}
+	}
+}
+
+
+% Расстояние между двумя точками(используется внутри axis)
+% Аргументы: 
+% 1. Координата первой точки (в формате x,y)
+% 2. Координата второй точки
+% 3. Подпись
+% 4. Положение подписи
+% 5. Угол наклона прямой
+% 6. (optional) цвет (default = black)
+% 7. (optional) длина штрихов (default = .25)
+\NewDocumentCommand{\dist}{m m m m m O{black} O{.25} }{
+	\draw [,<->, color=#6](#1) -- (#2) node [midway, #4] {#3};
+	\draw[shift={(#1)},rotate=#5+90] (0,0) --++ (#7,0);
+	\draw[shift={(#2)},rotate=#5+90] (0,0) --++ (#7,0);
+	\draw[shift={(#1)},rotate=#5+90] (0,0) --++ (-#7,0);
+	\draw[shift={(#2)},rotate=#5+90] (0,0) --++ (-#7,0);
+}
+
+
+
+% Заштриховать интервал вдоль горизонтальной оси 
+% Аргументы: 
+% 1. Координата левого конца отрезка
+% 2. Координата правого конца отрезка
+% 3. (optional) Количество штрихов в единичном отрезке
+% 4. (optional) Высота штриховки (измеряется в координатных единицах)
+% 5. (optional) Ширина одного штриха
+% 6. (optional) Цвет 
+\NewDocumentCommand{\streak}{m m O{16} O{0.15} O{0.1} O{black} }{
+	\pgfmathsetmacro{\x}{(#2-#1)*#3-1}
+	\foreach \i in {0, ...,\x} {
+		\edef\temp{\noexpand % Это нужно, потому что цикл внутри axis и возникают проблемы с вычислением i
+			\draw[color=#6](#1+\i/#3,0) --++ (#5,#4);
+		}	
+		\temp
+	}	
+}
+
+% Заштриховать интервал на оси x (используется внутри axis)
+% Аргументы: 
+% 1. Координата левого конца отрезка
+% 2. Координата правого конца отрезка
+% 3. (optional) Количество штрихов в единичном отрезке
+% 4. (optional) Высота штриховки (измеряется в координатных единицах)
+% 5. (optional) Ширина одного штриха
+% 6. (optional) Цвет 
+\NewDocumentCommand{\streakaxis}{m m O{16} O{0.15} O{0.1} O{black} }{
+	\pgfmathsetmacro{\x}{(#2-#1)*#3-1}
+	\foreach \i in {0, ...,\x} {
+		\edef\temp{\noexpand % Это нужно, потому что цикл внутри axis и возникают проблемы с вычислением i
+			\draw[color=#6](axis cs: #1+\i/#3,0) --++       ({transformdirectionx(#5)},{transformdirectionx(#4)});
+		}	
+		\temp
+	}	
+}
+
+
+% Заштриховать интервал вдоль вертикальной оси
+% Аргументы: 
+% 1. Координата нижнего конца отрезка
+% 2. Координата верхнего конца отрезка
+% 3. (optional) Количество штрихов в единичном отрезке
+% 4. (optional) Высота штриховки (измеряется в координатных единицах)
+% 5. (optional) Ширина одного штриха
+% 6. (optional) Цвет 
+\NewDocumentCommand{\streaky}{m m O{16} O{0.15} O{0.1} O{black} }{
+	\pgfmathsetmacro{\y}{(#2-#1)*#3-1}
+	\foreach \i in {0, ...,\y} {
+		\edef\temp{\noexpand % Это нужно, потому что цикл внутри axis и возникают проблемы с вычислением i
+			\draw[color=#6](axis cs: 0,#1+\i/#3) --++ (#4,#5);
+		}	
+		\temp
+	}	
+}
+
+
+
+
+% Заштриховать интервал вдоль оси y (внутри axis)
+% Аргументы: 
+% 1. Координата нижнего конца отрезка
+% 2. Координата верхнего конца отрезка
+% 3. (optional) Количество штрихов в единичном отрезке
+% 4. (optional) Высота штриховки (измеряется в координатных единицах)
+% 5. (optional) Ширина одного штриха
+% 6. (optional) Цвет 
+\NewDocumentCommand{\streakyaxis}{m m O{16} O{0.15} O{0.1} O{black} }{
+	\pgfmathsetmacro{\y}{(#2-#1)*#3-1}
+	\foreach \i in {0, ...,\y} {
+		\edef\temp{\noexpand % Это нужно, потому что цикл внутри axis и возникают проблемы с вычислением i
+			\draw[color=#6](axis cs: 0,#1+\i/#3) --++ ({transformdirectiony(#4)},{transformdirectiony(#5)});
+		}	
+		\temp
+	}	
+}
+
+
+
+
+
+
+
+% Проекции на ось z и плоскость xy. Используется внутри axis
+% Аргументы:
+% 1. Координаты точки
+% 2.(optional) цвет пунктира
+\NewDocumentCommand{\projectnd}{ >{\SplitArgument{3}{,}}m O{}}
+{\ProjectSplitted #1[#2]}
+
+\NewDocumentCommand{\ProjectSplitted}{m m m O{black}}{
+	\draw[dashed, color=#4] (axis cs: #1,#2,0) -- (axis cs: #1,#2,#3);
+	\draw[dashed, color=#4] (axis cs: 0,0,#3) -- (axis cs: #1,#2,#3);
+}
+
+
+% Проекции на  плоскость xy. Используется внутри axis
+% Аргументы:
+% 1. Координаты точки
+% 2.(optional) цвет пунктира
+\NewDocumentCommand{\projectndxy}{ >{\SplitArgument{3}{,}}m O{}}
+{\ProjectSplittedxy #1[#2]}
+
+\NewDocumentCommand{\ProjectSplittedxy}{m m m O{black}}{
+	\draw[dashed, color=#4] (axis cs: #1,#2,0) -- (axis cs: #1,#2,#3);
+}
+
+% Проекции на ось x. Используется внутри axis
+% Аргументы:
+% 1. Координаты точки
+% 2.(optional) цвет пунктира
+\NewDocumentCommand{\projectndx}{ >{\SplitArgument{3}{,}}m O{}}
+{\ProjectSplittedx #1[#2]}
+
+\NewDocumentCommand{\ProjectSplittedx}{m m m O{black}}{
+	\draw[dashed, color=#4] (axis cs: #1,0,0) -- (axis cs: #1,#2,#3);
+}
+
+
+% Проекции на ось y. Используется внутри axis
+% Аргументы:
+% 1. Координаты точки
+% 2.(optional) цвет пунктира
+\NewDocumentCommand{\projectndy}{ >{\SplitArgument{3}{,}}m O{}}
+{\ProjectSplittedy #1[#2]}
+
+\NewDocumentCommand{\ProjectSplittedy}{m m m O{black}}{
+	\draw[dashed, color=#4] (axis cs: 0,#2,0) -- (axis cs: #1,#2,#3);
+}
+
+
+
+
+% Проекции на ось z. Используется внутри axis
+% Аргументы:
+% 1. Координаты точки
+% 2.(optional) цвет пунктира
+\NewDocumentCommand{\projectndz}{ >{\SplitArgument{3}{,}}m O{}}
+{\ProjectSplittedz #1 [#2]}
+
+\NewDocumentCommand{\ProjectSplittedz}{m m m O{black}}{
+	\draw[dashed, color=#4] (axis cs: 0,0,#3) -- (axis cs: #1,#2,#3);
+}
+
+
+
+
+
+

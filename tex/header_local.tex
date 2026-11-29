@@ -1,0 +1,386 @@
+\usepackage{minted} % Использование пакета minted для кода с русскими комментариями (minted v3+ сам находит outputdir)
+%\setmonofont{Courier New}
+
+% Плашка «ОПРЕДЕЛЕНИЕ» + звёзды рисуются TikZ-ом с overlay и визуально
+% залезают вверх — skipabove mdframed этого не компенсирует.
+\setlength{\SkipBeforeTh}{16pt}
+\setlength{\SkipAfterTh}{12pt}
+\newcommand{\CUEnvTopGap}{\par\vspace{20pt}}
+
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+\definecolor{comment}{rgb}{0,0.6,0}
+\definecolor{keyword}{rgb}{0.58,0,0.82}
+\definecolor{string}{rgb}{0.58,0,0.82}
+
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\setminted{
+    framesep=2mm,
+    baselinestretch=1,
+    bgcolor=bg,
+    fontsize=\footnotesize,
+    linenos
+}
+
+
+\usepackage{tcolorbox}
+\usepackage{keyval}
+\usepackage{svg}
+
+
+
+
+
+
+
+
+
+% Стандартный порядок аргументов: название, звездочки, wide, штрихи. 
+% Если звездочек нет: название, wide, штрихи
+% Если нумерации нет, то штрихи не нужны: название, звездочки, wide
+% Если звездочек и нумерации нет: название, wide
+
+% Окружения типа теорема
+\makeatletter
+\NewDocumentCommand{\CurrentLevel}{}{blue}
+\newcounter{TheoremCounter}
+\setcounter{TheoremCounter}{0}
+\makeatletter
+\NewDocumentEnvironment{Th}{O{} m O{} O{}}
+{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{TheoremCounter}}{\edef\@currentlabel{\theTheoremCounter#4}}\grenewcommand{\CurrentLevel}{#2}\begin{TheoremStyleEnv}{#1}{#2}{Теорема}{\theTheoremCounter#4}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+% Теорема без звездочек
+% \NewDocumentEnvironment{Th}{O{} O{} O{}}
+% {\ifstrempty{#4}{\refstepcounter{TheoremCounter}}{\edef\@currentlabel{\theTheoremCounter#4}}\begin{TheoremStyleEnv}{#1}{}{Теорема}{\theTheoremCounter#3}{#2}\relax}
+% 	{\end{TheoremStyleEnv}}
+
+% Теорема со звездочками и без нумерации. Если нумерации нет, то и штрихи не нужны
+% \NewDocumentEnvironment{Th}{O{} m O{}}
+% {\grenewcommand{\CurrentLevel}{#2}\begin{TheoremStyleEnv}{#1}{#2}{Теорема}{}{#3}\relax}
+% 	{\end{TheoremStyleEnv}}
+
+% Теорема без звездочек и без нумерации. Если нумерации нет, то и штрихи не нужны
+% \NewDocumentEnvironment{Th}{O{} O{}}
+% {\begin{TheoremStyleEnv}{#1}{}{Теорема}{}{#2}\relax}
+% 	{\end{TheoremStyleEnv}}
+
+% Аргументы: Название, звездочки, wide, штрихи
+\newcounter{DefinitionCounter}
+\setcounter{DefinitionCounter}{0}
+\NewDocumentEnvironment{Def}{O{} m O{} O{}}
+{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{DefinitionCounter}}{\edef\@currentlabel{\theDefinitionCounter#4}}\begin{TheoremStyleEnv}{#1}{#2}{Определение}{\theDefinitionCounter#4}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+\newcounter{LemmaCounter}
+\setcounter{LemmaCounter}{0}
+\NewDocumentEnvironment{Lem}{O{} m O{} O{}}
+{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{LemmaCounter}}{\edef\@currentlabel{\theLemmaCounter#4}}\grenewcommand{\CurrentLevel}{#2}\begin{TheoremStyleEnv}{#1}{#2}{Лемма}{\theLemmaCounter#4}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+\newcounter{ExampleCounter}
+\setcounter{ExampleCounter}{0}
+\NewDocumentEnvironment{Ex}{O{} m O{} O{}}
+{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{ExampleCounter}}{\edef\@currentlabel{\theExampleCounter#4}}\begin{TheoremStyleEnv}{#1}{#2}{Пример}{\theExampleCounter#4}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+\newcounter{QuestionCounter}
+\setcounter{QuestionCounter}{0}
+\NewDocumentEnvironment{Q}{O{} m O{} O{}}
+{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{QuestionCounter}}{\edef\@currentlabel{\theQuestionCounter#4}}\begin{TheoremStyleEnv}{#1}{#2}{Вопрос}{\theQuestionCounter#4}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+%\newcounter{ExerciseCounter}
+%\setcounter{ExerciseCounter}{0}
+%\newenvironment{Exercise}[2][]
+%{\refstepcounter{ExerciseCounter}\begin{TheoremStyleEnv}{#1}{#2}{Упражение}{\theExerciseCounter}\relax}
+	%	{\end{TheoremStyleEnv}}
+
+\newcounter{RuleCounter}
+\setcounter{RuleCounter}{0}
+\NewDocumentEnvironment{Rule}{O{} m O{} O{}}
+{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{RuleCounter}}{\edef\@currentlabel{\theRuleCounter#4}}\grenewcommand{\CurrentLevel}{#2}\begin{TheoremStyleEnv}{#1}{#2}{Правило}{\theRuleCounter#4}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+\newcounter{ClaimCounter}
+\setcounter{ClaimCounter}{0}
+\NewDocumentEnvironment{Claim}{O{} m O{} O{}}
+{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{ClaimCounter}}{\edef\@currentlabel{\theClaimCounter#4}}\grenewcommand{\CurrentLevel}{#2}\begin{TheoremStyleEnv}{#1}{#2}{Утверждение}{\theClaimCounter#4}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+\makeatother
+
+
+% Аргументы: Название, звездочки, wide
+\NewDocumentEnvironment{Cor}{O{} m O{}}
+{\CUEnvTopGap\grenewcommand{\CurrentLevel}{#2}\begin{TheoremStyleEnv}{#1}{#2}{Следствие}{}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+% Без номера, поэтому четвертого аргумента нет
+\NewDocumentEnvironment{Empty}{O{} m O{}}
+{\begin{TheoremStyleEnv}{#1}{#2}{}{}{#3}\relax}
+	{\end{TheoremStyleEnv}}
+
+
+
+\usepackage{xstring} % Пакет для сравнения строк
+
+% Аргументы: Название, звездочки, wide
+\NewDocumentEnvironment{Proof}{O{} O{} O{}}
+{\CUEnvTopGap\ifstrempty{#2}
+	{%
+	\IfSubStr{\CurrentLevel}{blue}
+	{\IfSubStr{\CurrentLevel}{red}
+		{\IfSubStr{\CurrentLevel}{black}
+			{\begin{TheoremStyleEnv}{#1}{blue, red, black}{Доказательство}{}{#3}[tstargray!90]\relax}
+				{\begin{TheoremStyleEnv}{#1}{blue, red}{Доказательство}{}{#3}[tstargray!90]\relax}%
+				}
+				{\IfSubStr{\CurrentLevel}{black}
+					{\begin{TheoremStyleEnv}{#1}{blue, black}{Доказательство}{}{#3}[tstargray!90]\relax}
+						{\begin{TheoremStyleEnv}{#1}{blue}{Доказательство}{}{#3}[tstargray!90]\relax}%
+						}%
+					}
+					{\IfSubStr{\CurrentLevel}{red}
+						{\IfSubStr{\CurrentLevel}{black}
+							{\begin{TheoremStyleEnv}{#1}{red, black}{Доказательство}{}{#3}[tstargray!90]\relax}
+								{\begin{TheoremStyleEnv}{#1}{red}{Доказательство}{}{#3}[tstargray!90]\relax}}
+								{\IfSubStr{\CurrentLevel}{black}
+									{\begin{TheoremStyleEnv}{#1}{black}{Доказательство}{}{#3}[tstargray!90]\relax}
+										{\begin{TheoremStyleEnv}{#1}{}{Доказательство}{}{#3}[tstargray!90]\relax}}}%
+									
+								}
+								{\begin{TheoremStyleEnv}{#1}{#2}{Доказательство}{}{#3}[tdarkgrey]\relax}} % [white][left][false]
+								{\end{TheoremStyleEnv}}
+								
+								
+								
+	
+	
+% Текстовые окружения
+
+
+% Аргументы: Название, wide
+\NewDocumentEnvironment{Sol}{O{} O{}}
+{\begin{SolutionStyleEnv}{#2}{Решение}{.5\SkipBeforeTh}{.4\SkipBeforeTh}[#1]\relax}
+	{\end{SolutionStyleEnv}}
+
+\NewDocumentEnvironment{Hint}{O{} O{}}
+{\begin{SolutionStyleEnv}{#2}{Указание}{.5\SkipBeforeTh}{.4\SkipBeforeTh}[#1]\relax}
+	{\end{SolutionStyleEnv}}
+
+\NewDocumentEnvironment{Ans}{O{} O{}}
+{\begin{SolutionStyleEnv}{#1}{Ответ}{.5\SkipBeforeTh}{0pt}[#2]\relax}
+	{\end{SolutionStyleEnv}}
+
+\NewDocumentEnvironment{Note}{O{} O{}}
+{\begin{SolutionStyleEnv}{#1}{Замечание}{.7\SkipBeforeTh}{.4\SkipBeforeTh}[#2]\relax}
+	{\end{SolutionStyleEnv}}
+
+\NewDocumentEnvironment{Alg}{O{} O{}}
+{\begin{SolutionStyleEnv}{#1}{Алгоритм}{.5\SkipBeforeTh}{.4\SkipBeforeTh}[#2]\relax}
+	{\end{SolutionStyleEnv}}
+
+\NewDocumentEnvironment{Exercise}{O{} O{}}
+{\begin{SolutionStyleEnv}{#1}{Упражнение}{.7\SkipBeforeTh}{.4\SkipBeforeTh}[#2]\relax}
+	{\end{SolutionStyleEnv}}
+
+\NewDocumentEnvironment{Important}{O{} O{}}
+{\begin{SolutionStyleEnv}{#2}{Важно}{.5\SkipBeforeTh}{.4\SkipBeforeTh}[#1]\relax}
+	{\end{SolutionStyleEnv}}
+	
+	
+	
+	
+	
+	
+	
+	
+								
+
+
+
+% Окружения типа Insight
+% Аргументы: Название, wide
+\NewDocumentEnvironment{Insight}{O{} O{}}
+{\begin{InsightStyleEnv}{#1}{}{Инсайт}{}{#2}\relax}
+	{\end{InsightStyleEnv}}
+						
+								
+								
+								
+								
+								
+								
+								
+								
+								
+								
+% Окружения типа Arrow						
+% Аргументы: Название, wide
+\NewDocumentEnvironment{Arrow}{O{} O{}}
+{\begin{ArrowStyleEnv}{#1}{}{}{}{#2}\relax}
+	{\end{ArrowStyleEnv}}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+
+\makeatletter
+\renewcommand{\Newassociation}[4]{%
+	\newsolution{#2}%
+	\expandafter\ifx\csname #3opentrue\endcsname\relax
+	\expandafter\newif\csname if#3open\endcsname
+	\fi
+	\ifthenelse{\equal{#1}{Pb}}
+	{\NewDocumentEnvironment{#1}{O{} m O{} O{}}{%
+		\ifthenelse{\equal{##3}{hide}\and\equal{\theProblemHiderFlagOverride}{1}}
+		{\setcounter{ProblemHiderFlag}{1}\PbHider}
+		{\setcounter{ProblemHiderFlag}{0}\Ifanswerfiles{%
+			\refstepcounter{ProblemCounter}
+			\let\Tmp\relax
+			\Iffileundefined{#3}{}{%
+				\Ifopen{#3}{%
+					\immediate\write\@nameuse{#3@file}%
+					{\string\begin{#2}[##1]{##2}[##3][##4]}%
+						\def\Tmp{\Filesave{#3}}%
+					}{}%
+				}%
+			}{%
+				\edef\Tmp{\noexpand\begin{#2}[##1]{##2}[##3][##4]}%
+				}%
+				\csname pre#1\endcsname
+				\Tmp
+			}%
+		}
+			{\ifthenelse{\equal{##2}{hide}\and\equal{\theProblemHiderFlagOverride}{1}}
+				{\endPbHider}%
+				{\Ifanswerfiles{%
+					\Iffileundefined{#3}{}{%
+						\Ifopen{#3}{%
+							\endFilesave%
+							\immediate\write\@nameuse{#3@file}%
+							{\string\end{#2}}%
+						\csname post#1\endcsname
+					}{}%
+				}%
+			}{%
+			\end{#2}%
+			}%
+		}%
+		}
+	}
+	{\newenvironment{#1}{%
+			\ifthenelse{\equal{\theProblemHiderFlag}{1}\and\equal{\theProblemHiderFlagOverride}{1}}
+			{\PbHider}
+			{\Ifanswerfiles{%
+					\let\Tmp\relax
+					\Iffileundefined{#3}{}{%
+						\Ifopen{#3}{%
+							\immediate\write\@nameuse{#3@file}%
+							{\string\begin{#2}{\theProblemCounter}}%
+								\def\Tmp{\Filesave{#3}}%
+							}{}%
+						}%
+					}{%
+						\edef\Tmp{\noexpand\begin{#4}{\theProblemCounter}}%
+						}%
+						\csname pre#1\endcsname
+						\Tmp
+				}}%
+				{%
+					\ifthenelse{\equal{\theProblemHiderFlag}{1}}
+					{\endPbHider}
+					{\Ifanswerfiles{%
+							\Iffileundefined{#3}{}{%
+								\Ifopen{#3}{%
+									\endFilesave%
+									\immediate\write\@nameuse{#3@file}%
+									{\string\end{#2}}%
+								\csname post#1\endcsname
+							}{}%
+						}%
+					}{%
+					\end{#4}%
+				}%
+			}
+		}%
+	}
+}
+\makeatother
+	
+\newcounter{NumFiles}
+\setcounter{NumFiles}{3} % 2 -- задачи, ответы и решения выносятся в конец все вместе
+\newcommand{\SeparateSolAns}{\setcounter{NumFiles}{3}} % Задачи не выносятся, а ответы и решения выносятся отдельно
+
+\AtBeginDocument{
+	\ifthenelse{\equal{\theNumFiles}{2}}
+	{%
+		\Newassociation{PbSol}{pbsolnofiles}{tasks}{pbsolnofiles}
+		\Newassociation{PbHint}{pbhintnofiles}{tasks}{pbhintnofiles}
+		\Newassociation{PbAns}{pbansnofiles}{tasks}{pbansnofiles}
+		\Newassociation{Pb}{pbtext}{tasks}{pbtext}
+		
+		\renewenvironment{pbsolnofiles}[1]
+		{\begin{Sol}[\white{Решение}]}
+			{\end{Sol}}
+		
+		\renewenvironment{pbhintnofiles}[1]
+		{\begin{Hint}}
+			{\end{Hint}}
+		
+		\renewenvironment{pbansnofiles}[1]
+		{\begin{Ans}}
+			{\end{Ans}}
+
+        % Аргументы: Название, звездочки, wide, штрихи
+		\RenewDocumentEnvironment{pbtext}{O{} m O{} O{}}
+		{\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{ProblemCounter}}{\edef\@currentlabel{\theProblemCounter#4}}\begin{ProblemEnv}{#1}{#2}{Задача}{\theProblemCounter}{#3}\hypertarget{pblabel:\arabic{section}.\arabic{ProblemCounter#4}}{}\relax}
+			{\end{ProblemEnv}}
+	}
+	{%
+		
+        \Newassociation{PbSol}{pbsol}{solutions}{pbsolnofiles}
+        \Newassociation{PbHint}{pbhint}{solutions}{pbhintnofiles}
+        \Newassociation{PbAns}{pbans}{answers}{pbansnofiles}
+        
+        \renewenvironment{pbsol}[2][black]
+        {\renewcommand{\qedsymbol}{\ensuremath{\textcolor{#1}{\blacktriangleleft}}}\begin{pbsolution}{#1}{#2}}
+            {\end{pbsolution}}
+        
+        \newenvironment{pbsolnofiles}[1]
+        {\begin{Sol}[\white{Решение}]}
+            {\end{Sol}}
+        
+        \renewenvironment{pbhint}[2][black]
+        {\renewcommand{\qedsymbol}{\ensuremath{\textcolor{#1}{\vartriangleleft}}}\begin{pbhints}{#1}{#2}}
+            {\end{pbhints}}
+        
+        \newenvironment{pbhintnofiles}[1]
+        {\begin{Hint}}
+            {\end{Hint}}
+        
+        \renewenvironment{pbans}[2][black]
+        {\begin{pbanswer}{#1}{#2}}
+            {\end{pbanswer}}
+        
+        \newenvironment{pbansnofiles}[1]
+        {\begin{Ans}}
+            {\end{Ans}}
+
+        % Аргументы: Название, звездочки, wide, шрихи
+        \NewDocumentEnvironment{Pb}{O{} m O{} O{}}
+        {\CUEnvTopGap\ifstrempty{#4}{\refstepcounter{ProblemCounter}}{\edef\@currentlabel{\theProblemCounter#4}}\begin{ProblemEnv}{#1}{#2}{Задача}{\theProblemCounter}{#3}\hypertarget{pblabel:\arabic{section}.\arabic{ProblemCounter#4}}{}\relax}
+            {\end{ProblemEnv}}
+	}
+}
