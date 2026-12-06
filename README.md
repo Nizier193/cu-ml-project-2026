@@ -11,7 +11,7 @@ python -m venv .venv
 # macOS / Linux
 source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install jupyterlab pyarrow pillow numpy pandas matplotlib seaborn scikit-learn opencv-python-headless tqdm
+python -m pip install jupyterlab pyarrow pillow numpy pandas matplotlib seaborn scikit-learn opencv-python-headless tqdm lightgbm xgboost catboost joblib
 python scripts/download_artbench.py --workers 8
 python -m jupyterlab notebooks/eda_artbench.ipynb
 ```
@@ -33,6 +33,17 @@ ArtBench-10 содержит 60 000 изображений 256×256. В кажд
 
 Около 120 000 пар на всем наборе - ориентир для следующего этапа. Текущая оценка проведена на подвыборках.
 
-[Ноутбук с EDA](notebooks/eda_artbench.ipynb), [отчет PDF](tex/report.pdf), [исходник отчета](tex/report.tex)
+## Этап 3: признаки и модели
+
+[Ноутбук stage3_model_selection.ipynb](notebooks/stage3_model_selection.ipynb) масштабирует пары на весь набор (~120 000) и сравнивает модели.
+
+- **Генерация пар потоковая** (батчами, чтобы не упасть по памяти): 50 000 работ `train` дают 100 000 пар, 10 000 работ `test` — 20 000. Партнёр для отрицательной пары — работа того же стиля (дизайн `same_style`), выбор детерминирован (`SEED = 42`), фолды разбиты по работам до сборки пар. Результат кэшируется в `data/pairs/*.parquet`.
+- **Признаки расширены**: к цвету (ΔE, χ²/L1 гистограмм Lab и оттенков, раскладка цвета 4×4) добавлена текстура — LBP, HOG, GLCM, фильтры Габора. Всего 25 признаков.
+- **Сравнение моделей** на 5 фолдах: логистическая регрессия, линейный SVM, случайный лес, ExtraTrees, HistGB, LightGBM, XGBoost, CatBoost, KNN. Метрика — ROC-AUC.
+- Сиамскую сеть сознательно не берём: нет `torch`, а на наших ноутбуках это нереально по времени.
+
+Запуск: `python scripts/download_artbench.py --workers 8`, затем прогнать ноутбук целиком. Первый прогон считает пары несколько минут (дальше из кэша), модели — десятки минут.
+
+[Ноутбук с EDA](notebooks/eda_artbench.ipynb), [ноутбук этапа 3](notebooks/stage3_model_selection.ipynb), [отчет PDF](tex/report.pdf), [исходник отчета](tex/report.tex)
 
 Чтобы обновить рисунки, запустите ноутбук с `SAVE_FIGURES = True`. PDF собирается командой `xelatex report.tex` из каталога `tex`.

@@ -9,6 +9,9 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
+# Служебные файлы CatBoost
+**/catboost_info/
+
 # ОС
 Thumbs.db
 desktop.ini
