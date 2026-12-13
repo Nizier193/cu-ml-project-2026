@@ -15,6 +15,9 @@ __pycache__/
 # Сырые выгрузки из Colab (артефакты переносятся в experiments/)
 notebooks/processed/
 
+# Рабочие черновики презентации (beamer, фото команды)
+temp/
+
 # ОС
 Thumbs.db
 desktop.ini
